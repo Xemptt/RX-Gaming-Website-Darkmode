@@ -6,6 +6,7 @@ import { useState } from "react";
 import Image from "next/image";
 import trophy from "@/public/trophy.png";
 import storeSettings from "../../store-settings.json";
+import TesterRecruitment from "@/component/tester-recruitment";
 
 type Position = {
     id: string;
@@ -87,6 +88,8 @@ export default function CareersPage() {
                         />
                     </div>
                 </div>
+
+                <TesterRecruitment compact />
 
                 <div className="space-y-6 pb-8">
                     {positions.map((pos) => {

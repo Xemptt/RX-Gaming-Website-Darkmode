@@ -7,6 +7,8 @@ import Footer from "../component/footer";
 import storeSettings from "../store-settings.json";
 import ServerCounter from "../component/servercounter";
 import { realms } from "@/lib/realms";
+import TesterRecruitment from "@/component/tester-recruitment";
+import infinitySkiesLogo from "@/public/infinity-skies-logo.png";
 
 type Mode = {
     id: string;
@@ -33,11 +35,11 @@ export default function HomePage() {
             summary: "A demanding survival adventure filled with dangerous creatures and harsh conditions.",
         },
         {
-            id: "practice",
-            name: "Coming soon!",
-            banner: "/practice_bg.png",
+            id: "infinity-skies",
+            name: "Infinity Skies",
+            banner: "/infinity-skies-logo.png",
             active: false,
-            summary: "In Development.",
+            summary: "Story Edition is in development. Help test quests, find bugs and shape our next adventure.",
         },
         {
             id: "skywars",
@@ -101,6 +103,8 @@ export default function HomePage() {
                     </div>
                 </section>
 
+                <TesterRecruitment />
+
                 <section aria-labelledby="network-status-heading" className="space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                         <div>
@@ -132,6 +136,28 @@ export default function HomePage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {modes.map((mode) => {
+                            if (mode.id === "infinity-skies") {
+                                return <Link
+                                    key={mode.id}
+                                    href="#infinity-skies-testers"
+                                    className="group flex flex-col border-4 border-frame bg-surface text-left shadow-[6px_6px_0px_#000] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-offset-4"
+                                >
+                                    <Image
+                                        src={infinitySkiesLogo}
+                                        alt="Infinity Skies: Story Edition — a castle above floating islands"
+                                        sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 620px"
+                                        className="w-full h-auto"
+                                    />
+                                    <div className="p-5 sm:p-6 space-y-3">
+                                        <div className="flex flex-wrap items-center justify-between gap-3">
+                                            <h3 className="text-2xl sm:text-3xl font-black uppercase group-hover:text-accent">{mode.name}</h3>
+                                            <span className="border-2 border-accent-border bg-accent-soft text-accent px-2 py-1 text-[10px] font-bold uppercase">Coming soon</span>
+                                        </div>
+                                        <p className="text-sm leading-relaxed text-muted">{mode.summary}</p>
+                                        <span className="inline-flex items-center gap-2 text-sm font-bold uppercase text-accent">Testers wanted — find out more <span aria-hidden="true">→</span></span>
+                                    </div>
+                                </Link>;
+                            }
                             const content = (
                                 <>
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/5 transition-opacity group-hover:from-black/90" />
