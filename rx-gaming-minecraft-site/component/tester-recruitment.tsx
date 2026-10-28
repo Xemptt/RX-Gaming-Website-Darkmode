@@ -2,18 +2,18 @@ import Image from "next/image";
 import poster from "@/public/infinity-skies-testers-wanted.png";
 import settings from "@/store-settings.json";
 
-export default function TesterRecruitment({ compact = false }: { compact?: boolean }) {
+export default function TesterRecruitment() {
   return <section id="infinity-skies-testers" aria-labelledby="testers-heading" className="border-4 border-frame bg-surface shadow-[6px_6px_0px_#000] scroll-mt-6">
     <div className="p-5 sm:p-6 space-y-3">
       <p className="text-xs font-bold uppercase tracking-widest text-accent">Testers wanted</p>
       <h2 id="testers-heading" className="text-2xl sm:text-3xl font-black uppercase">Infinity Skies: Story Edition</h2>
       <p className="text-sm leading-relaxed text-muted">Help test, find bugs and shape the future of Infinity Skies. Explore skyblock, technology, magic and more as part of our testing team.</p>
     </div>
-    <a href={settings.testerApplicationLink} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline-offset-[-4px]" aria-label="Apply to become an Infinity Skies tester (opens Google Forms in a new tab)">
+    <a href={settings.testerApplicationLink} target="_blank" rel="noopener noreferrer" className="block w-full max-w-lg mx-auto px-5 sm:px-6 focus-visible:outline-offset-[-4px]" aria-label="Apply to become an Infinity Skies tester (opens Google Forms in a new tab)">
       <Image
         src={poster}
         alt="Infinity Skies: Story Edition — testers wanted. Floating islands, technology, magic, exploration, bosses, Infinity Stones and the Gauntlet."
-        sizes={compact ? "(max-width: 895px) 100vw, 896px" : "(max-width: 1279px) 100vw, 1280px"}
+        sizes="(max-width: 511px) calc(100vw - 80px), 464px"
         className="w-full h-auto"
         placeholder="blur"
       />

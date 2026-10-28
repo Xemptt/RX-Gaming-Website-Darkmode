@@ -7,7 +7,6 @@ import Footer from "../component/footer";
 import storeSettings from "../store-settings.json";
 import ServerCounter from "../component/servercounter";
 import { realms } from "@/lib/realms";
-import TesterRecruitment from "@/component/tester-recruitment";
 import infinitySkiesLogo from "@/public/infinity-skies-logo.png";
 
 type Mode = {
@@ -103,8 +102,6 @@ export default function HomePage() {
                     </div>
                 </section>
 
-                <TesterRecruitment />
-
                 <section aria-labelledby="network-status-heading" className="space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                         <div>
@@ -139,7 +136,7 @@ export default function HomePage() {
                             if (mode.id === "infinity-skies") {
                                 return <Link
                                     key={mode.id}
-                                    href="#infinity-skies-testers"
+                                    href="/careers#infinity-skies-testers"
                                     className="group flex flex-col border-4 border-frame bg-surface text-left shadow-[6px_6px_0px_#000] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-offset-4"
                                 >
                                     <Image

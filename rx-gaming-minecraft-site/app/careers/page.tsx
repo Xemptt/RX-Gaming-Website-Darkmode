@@ -89,7 +89,7 @@ export default function CareersPage() {
                     </div>
                 </div>
 
-                <TesterRecruitment compact />
+                <TesterRecruitment />
 
                 <div className="space-y-6 pb-8">
                     {positions.map((pos) => {
