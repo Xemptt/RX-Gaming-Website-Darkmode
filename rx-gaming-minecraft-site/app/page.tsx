@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "../component/navbar";
 import Footer from "../component/footer";
 import storeSettings from "../store-settings.json";
-import ServerCounter from "../component/servercounter";
+import ServerStatusCard from "@/component/server-status-card";
 import { servers, atm10Tts } from "@/lib/servers";
 import infinitySkiesLogo from "@/public/infinity-skies-logo.png";
 import ChristmasTree from "@/component/christmas-tree";
@@ -38,7 +38,7 @@ export default function HomePage() {
         {
             id: atm10Tts.id,
             name: atm10Tts.name,
-            banner: "/atm10-skyblock.svg",
+            banner: "/atm10-skyblock.webp",
             active: true,
             summary: atm10Tts.summary,
         },
@@ -117,15 +117,9 @@ export default function HomePage() {
                         </div>
                         <p className="text-xs text-muted">Status may be cached for up to five minutes.</p>
                     </div>
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
                         {servers.map((server) => (
-                            <article key={server.id} className="bg-surface border-4 border-frame p-4 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-wrap items-center justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5">
-                                <div className="flex flex-wrap items-center gap-3">
-                                    <h3 className="text-lg font-bold uppercase tracking-wide">{server.name}</h3>
-                                    <span className="px-2 py-1 border-2 border-accent-border bg-accent-soft text-accent text-[10px] font-bold uppercase">Modded Java</span>
-                                </div>
-                                <ServerCounter serverId={server.id} serverName={server.name} />
-                            </article>
+                            <ServerStatusCard key={server.id} serverId={server.id} serverName={server.name} />
                         ))}
                     </div>
                 </section>
@@ -184,7 +178,11 @@ export default function HomePage() {
                                     href={`/${mode.id}`}
                                     className="group relative flex min-h-[250px] sm:min-h-[280px] overflow-hidden border-4 border-frame bg-stone-900 text-left shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] focus-visible:outline-offset-4"
                                 >
-                                    <Image src={mode.banner} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 620px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                                    <Image
+                                        src={mode.banner} alt="" fill
+                                        sizes={mode.id === atm10Tts.id ? "(max-width: 767px) 750px, 1080px" : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 620px"}
+                                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${mode.id === atm10Tts.id ? "object-[65%_center]" : "object-center"}`}
+                                    />
                                     {content}
                                 </Link>
                             ) : (

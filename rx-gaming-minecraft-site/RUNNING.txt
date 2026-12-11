@@ -114,3 +114,13 @@ The homepage, server directory, profile and status endpoint use this shared
 configuration. The exact modpack release is not yet pinned; players are directed
 to Discord to confirm it before joining. This is a server listing only. Tebex
 realms remain in lib/realms.ts; add shop categories only when configured in Tebex.
+
+ONLINE PLAYER LISTS
+Click a Network status card on the homepage to expand its online player names.
+Counts and names use the same mcsrvstat.us response and refresh every minute
+while the page is visible, when reopened, or using Refresh. The provider can
+cache results for five minutes; Refresh does not bypass that upstream cache.
+Only public Java usernames are shown, not UUIDs. Empty, offline, unavailable,
+hidden-name and partial-list responses have separate messages. Some servers
+expose only a sample through their status ping; the website cannot recover
+names that the server does not publish. No player history is stored.

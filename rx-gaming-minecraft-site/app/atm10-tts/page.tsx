@@ -18,7 +18,7 @@ export default function Atm10TtsPage() {
     <main id="main-content" className="max-w-7xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
       <Link href="/server-details" className="inline-block text-sm font-bold underline underline-offset-4 hover:text-accent">← All servers</Link>
       <section className="relative isolate overflow-hidden border-4 border-frame bg-[#102b4a] shadow-[6px_6px_0_#000]">
-        <Image src="/atm10-skyblock.svg" alt="" fill sizes="100vw" className="object-cover object-right" priority />
+        <Image src="/atm10-skyblock.webp" alt="" fill sizes="(max-width: 767px) 960px, (max-width: 1279px) 100vw, 1248px" className="object-cover object-[65%_center] lg:object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071c2e]/95 via-[#071c2e]/75 to-transparent" />
         <div className="relative space-y-5 p-6 py-12 sm:p-12 lg:py-20 max-w-2xl text-white">
           <p className="inline-block border-2 border-emerald-300 bg-emerald-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-100">Now available · Modded skyblock</p>
