@@ -69,7 +69,6 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
                     {christmas && <>
                         <div className="absolute inset-0 bg-gradient-to-r from-[#09291e]/80 via-[#09291e]/40 to-transparent" />
-                        <div className="christmas-snow" aria-hidden="true" />
                     </>}
 
                     <div className="relative z-10 min-h-[500px] md:min-h-[540px] grid md:grid-cols-[1.1fr_.9fr] items-center gap-4 md:gap-8 px-6 py-10 sm:px-10 md:px-14">

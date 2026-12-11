@@ -104,8 +104,11 @@ Roles permission and a role above each rank role. No new bot is required.
 CHRISTMAS THEME
 seasonalTheme in store-settings.json is set to "christmas". Change it to "none"
 and redeploy to restore the regular colours and homepage greeting. Christmas
-colours support both light and dark mode. Snow, lights and the tree are static,
-decorative elements; the existing RX-G coupon announcement keeps its pulse.
+colours support both light and dark mode. Snow falls across the site and the
+header lights twinkle at staggered intervals. Effects: On/Off beside the lights
+controls both and saves each visitor's choice locally. Reduced-motion settings
+automatically disable them. Snow ignores clicks and uses fewer flakes on mobile.
+The tree stays static; the existing RX-G coupon announcement keeps its pulse.
 
 ALL THE MODS 10: TO THE SKY
 The live listing is /atm10-tts. Its address, Minecraft version and official

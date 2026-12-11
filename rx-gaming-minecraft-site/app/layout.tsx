@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import CartHydration from "@/component/cart-hydration";
 import AppearanceProvider from "@/component/appearance-provider";
+import ChristmasEffectsProvider from "@/component/christmas-effects";
 import { siteUrl } from "@/lib/site";
 import storeSettings from "../store-settings.json";
 import { Analytics } from "@vercel/analytics/react";
@@ -60,10 +61,12 @@ export default function RootLayout({
         <html lang="en" data-season={storeSettings.seasonalTheme} suppressHydrationWarning>
             <body className={`${minecraftFont.className} ${minecraftFont.variable} antialiased bg-page text-foreground flex flex-col min-h-screen`}>
                 <AppearanceProvider>
+                  <ChristmasEffectsProvider active={storeSettings.seasonalTheme === "christmas"}>
                     <a href="#main-content" className="skip-link">Skip to content</a>
                     <CartHydration />
                     {children}
                     <Analytics />
+                  </ChristmasEffectsProvider>
                 </AppearanceProvider>
             </body>
         </html>

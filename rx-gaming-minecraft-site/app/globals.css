@@ -42,24 +42,52 @@
 :root[data-season="christmas"] .store-announcement { color: #fff4d2; }
 :root[data-season="christmas"] .action-button { background: #f5cf65; }
 :root[data-season="christmas"] .action-button:hover { background: #ffe6a3; }
-.christmas-lights {
-  height: 25px; display: flex; justify-content: space-around; gap: 12px;
-  padding: 0 12px; overflow: hidden; background: #10291f; pointer-events: none;
+.christmas-decoration-bar {
+  display: flex; align-items: center; gap: .5rem; padding: 0 1rem;
+  background: #10291f;
   border-top: 2px solid #42634a;
 }
+.christmas-lights {
+  flex: 1; min-width: 0; align-self: stretch; display: flex; justify-content: space-around; gap: 12px;
+  padding: 0 5px; overflow: hidden; pointer-events: none;
+}
 .christmas-lights span {
-  position: relative; flex: 0 0 8px; height: 12px; margin-top: 3px;
+  position: relative; flex: 0 0 8px; height: 12px; margin-top: 6px;
   background: #ff7373; box-shadow: 0 0 12px #ff737370;
   border-bottom: 3px solid #d74451;
 }
 .christmas-lights span::before { content: ""; position: absolute; top: -5px; left: 2px; width: 4px; height: 5px; background: #a7b69c; }
-.christmas-lights span:nth-child(3n + 2) { background: #ffe29a; border-color: #dfb85e; box-shadow: 0 0 12px #ffe29a70; margin-top: 7px; }
+.christmas-lights span:nth-child(3n + 2) { background: #ffe29a; border-color: #dfb85e; box-shadow: 0 0 12px #ffe29a70; margin-top: 10px; }
 .christmas-lights span:nth-child(3n) { background: #80d5b2; border-color: #4baf88; box-shadow: 0 0 12px #80d5b270; }
-.christmas-snow {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .6;
-  background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.5px);
-  background-size: 113px 97px, 179px 137px; background-position: 26px 18px, 70px 54px;
-  mask-image: linear-gradient(#000, #0003 60%, transparent);
+.christmas-effects-toggle {
+  flex-shrink: 0; min-width: 5.5rem; min-height: 44px; padding: .5rem .25rem;
+  color: #fff4d2; font-size: .7rem; font-weight: bold;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.christmas-effects-toggle:hover { color: #fff; }
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: .55; filter: brightness(.8); }
+  45%, 60% { opacity: 1; filter: brightness(1.3); }
+}
+:root[data-christmas-motion="on"] .christmas-lights span {
+  animation: christmas-twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay) infinite;
+}
+.christmas-snowfall {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none;
+  contain: strict;
+}
+.christmas-snowflake {
+  position: absolute; top: -10px; pointer-events: none;
+  width: var(--snow-size); height: var(--snow-size); border-radius: 1px;
+  background: #fff; box-shadow: 0 0 1px 1px #7ca6b940; opacity: var(--snow-opacity);
+  animation: christmas-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes christmas-snowfall {
+  from { transform: translate3d(0, -10px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100vh + 20px), 0); }
+}
+@media (max-width: 767px) {
+  .christmas-snowflake:nth-child(n + 25) { display: none; }
 }
 :root[data-season="christmas"] .home-hero { border-color: #81966d; }
 :root[data-season="christmas"] .home-hero::after {
@@ -107,7 +135,11 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .minecraft-cursor :is(button:disabled, [aria-disabled="true"], .cursor-not-allowed),
 .minecraft-cursor :is(button:disabled, [aria-disabled="true"], .cursor-not-allowed) * { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
+  .christmas-snowfall { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .christmas-snowfall, .christmas-decoration-bar { display: none; }
 }
 @media (max-width: 420px) {
   .panel { padding: 1rem; }
