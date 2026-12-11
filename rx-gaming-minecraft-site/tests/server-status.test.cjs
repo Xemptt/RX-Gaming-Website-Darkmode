@@ -1,6 +1,21 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {loadTs}=require("./load-ts.cjs");
+test("ATM10 TTS status uses its configured port without exposing a new Tebex realm",async()=>{
+  const oldFetch=global.fetch;
+  try{
+    global.fetch=async url=>{
+      assert.equal(url,"https://api.mcsrvstat.us/3/play.rx-gaming.online%3A25569");
+      return Response.json({online:true,players:{online:3,max:30}});
+    };
+    const {GET}=loadTs("app/api/server-status/route.ts");
+    const response=await GET(new Request("http://localhost/api/server-status?server=atm10-tts"));
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(),{online:true,playersOnline:3,maxPlayers:30});
+    const {GET:catalog}=loadTs("app/api/tebex/catalog/route.ts");
+    assert.equal((await catalog(new Request("http://localhost/api/tebex/catalog?realm=atm10-tts"))).status,400);
+  }finally{global.fetch=oldFetch;}
+});
 test("status only queries configured addresses, preserves ports and caches simultaneous requests",async()=>{
   const oldFetch=global.fetch;let calls=0;
   try{

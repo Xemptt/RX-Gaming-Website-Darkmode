@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { realms } from "@/lib/realms";
+import { servers } from "@/lib/servers";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Status = { online: boolean | null; playersOnline?: number; maxPlayers?: number };
@@ -18,7 +18,7 @@ async function queryStatus(host: string, port: number): Promise<Status> {
   } catch { return { online: null }; }
 }
 export async function GET(request: Request) {
-  const realm = realms.find(realm => realm.id === new URL(request.url).searchParams.get("server"));
+  const realm = servers.find(server => server.id === new URL(request.url).searchParams.get("server"));
   if (!realm) return NextResponse.json({ error: "Unknown server." }, { status: 400 });
   let entry = cache.get(realm.id);
   if (!entry || entry.expires < Date.now()) {

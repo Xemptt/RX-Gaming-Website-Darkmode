@@ -27,6 +27,48 @@
   --foreground: #f4f0fa; --muted: #c4bed2; --line: #494154; --frame: #655772;
   --accent: #d8b4fe; --accent-soft: #382449; --accent-border: #89639f; --error: #fca5a5;
 }
+/* Set seasonalTheme to "none" in store-settings.json to restore the usual palette. */
+:root[data-season="christmas"] {
+  --page: #f5f6ef; --surface: #fffef8; --surface-muted: #eaf0e6; --surface-hover: #dce8d8;
+  --foreground: #172c24; --muted: #4d6257; --line: #c5d1bf; --frame: #385d49;
+  --accent: #9e2635; --accent-soft: #fce8e7; --accent-border: #da9a9e;
+}
+:root[data-season="christmas"][data-theme="dark"] {
+  --page: #0c1b17; --surface: #152b23; --surface-muted: #1c372c; --surface-hover: #294738;
+  --foreground: #faf5e6; --muted: #c1d0c3; --line: #3b5748; --frame: #5e7c62;
+  --accent: #f5d481; --accent-soft: #373220; --accent-border: #9a8450; --error: #ffb1ae;
+}
+:root[data-season="christmas"] .announcement-bar { background: #781f2c; }
+:root[data-season="christmas"] .store-announcement { color: #fff4d2; }
+:root[data-season="christmas"] .action-button { background: #f5cf65; }
+:root[data-season="christmas"] .action-button:hover { background: #ffe6a3; }
+.christmas-lights {
+  height: 25px; display: flex; justify-content: space-around; gap: 12px;
+  padding: 0 12px; overflow: hidden; background: #10291f; pointer-events: none;
+  border-top: 2px solid #42634a;
+}
+.christmas-lights span {
+  position: relative; flex: 0 0 8px; height: 12px; margin-top: 3px;
+  background: #ff7373; box-shadow: 0 0 12px #ff737370;
+  border-bottom: 3px solid #d74451;
+}
+.christmas-lights span::before { content: ""; position: absolute; top: -5px; left: 2px; width: 4px; height: 5px; background: #a7b69c; }
+.christmas-lights span:nth-child(3n + 2) { background: #ffe29a; border-color: #dfb85e; box-shadow: 0 0 12px #ffe29a70; margin-top: 7px; }
+.christmas-lights span:nth-child(3n) { background: #80d5b2; border-color: #4baf88; box-shadow: 0 0 12px #80d5b270; }
+.christmas-snow {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .6;
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.5px);
+  background-size: 113px 97px, 179px 137px; background-position: 26px 18px, 70px 54px;
+  mask-image: linear-gradient(#000, #0003 60%, transparent);
+}
+:root[data-season="christmas"] .home-hero { border-color: #81966d; }
+:root[data-season="christmas"] .home-hero::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 7px; z-index: 20; pointer-events: none;
+  background: repeating-linear-gradient(135deg, #fff4dd 0 16px, #a02e3d 16px 32px);
+}
+.christmas-greeting { color: #ffe5a0; border: 2px solid #b89a51; background: #173b2dcc; }
+.christmas-tree { width: 110px; height: 150px; position: absolute; bottom: 18px; right: 12px; filter: drop-shadow(5px 5px 0 #0007); }
+.christmas-tree svg { width: 100%; height: 100%; }
 body { margin: 0; background: var(--page); color: var(--foreground); }
 input, textarea, select { background: var(--surface); color: var(--foreground); }
 button, a, input { -webkit-tap-highlight-color: transparent; }

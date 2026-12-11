@@ -57,7 +57,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" data-season={storeSettings.seasonalTheme} suppressHydrationWarning>
             <body className={`${minecraftFont.className} ${minecraftFont.variable} antialiased bg-page text-foreground flex flex-col min-h-screen`}>
                 <AppearanceProvider>
                     <a href="#main-content" className="skip-link">Skip to content</a>

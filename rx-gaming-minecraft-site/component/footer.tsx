@@ -9,6 +9,7 @@ export default function Footer() {
         /* LOCK LAYERS: Hardcoded z-40 depth and pointer-events-auto properties guarantee the cursor clicks through flawlessly */
         <footer className="mt-auto bg-page border-t-2 border-line pt-10 pb-6 w-full relative z-40 pointer-events-auto">
             <div className="max-w-7xl mx-auto px-4">
+                {storeSettings.seasonalTheme === "christmas" && <p className="mb-8 border-b-2 border-line pb-5 text-sm font-bold text-accent">Merry Christmas from RX-Gaming. See you in-game!</p>}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10 text-left">
 
@@ -19,6 +20,9 @@ export default function Footer() {
                         </Link>
                         <Link href="/rlcraft" className="text-muted hover:text-foreground font-bold text-xs uppercase tracking-wider transition-colors block py-0.5 pointer-events-auto cursor-pointer">
                             Rlcraft
+                        </Link>
+                        <Link href="/atm10-tts" className="text-muted hover:text-foreground font-bold text-xs uppercase tracking-wider transition-colors block py-0.5 pointer-events-auto cursor-pointer">
+                            All the Mods 10 TTS
                         </Link>
                         <Link href="/cart" className="text-muted hover:text-foreground font-bold text-xs uppercase tracking-wider transition-colors block py-0.5 pointer-events-auto cursor-pointer">
                             Cart

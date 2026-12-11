@@ -6,8 +6,9 @@ import Navbar from "../component/navbar";
 import Footer from "../component/footer";
 import storeSettings from "../store-settings.json";
 import ServerCounter from "../component/servercounter";
-import { realms } from "@/lib/realms";
+import { servers, atm10Tts } from "@/lib/servers";
 import infinitySkiesLogo from "@/public/infinity-skies-logo.png";
+import ChristmasTree from "@/component/christmas-tree";
 
 type Mode = {
     id: string;
@@ -18,6 +19,7 @@ type Mode = {
 };
 
 export default function HomePage() {
+    const christmas = storeSettings.seasonalTheme === "christmas";
     const modes: Mode[] = [
         {
             id: "insanecraft",
@@ -34,18 +36,18 @@ export default function HomePage() {
             summary: "A demanding survival adventure filled with dangerous creatures and harsh conditions.",
         },
         {
+            id: atm10Tts.id,
+            name: atm10Tts.name,
+            banner: "/atm10-skyblock.svg",
+            active: true,
+            summary: atm10Tts.summary,
+        },
+        {
             id: "infinity-skies",
             name: "Infinity Skies",
             banner: "/infinity-skies-logo.png",
             active: false,
             summary: "Story Edition is in development. Help test quests, find bugs and shape our next adventure.",
-        },
-        {
-            id: "skywars",
-            name: "Coming soon!",
-            banner: "/skywars_bg.png",
-            active: false,
-            summary: "In Development.",
         },
     ];
 
@@ -54,7 +56,7 @@ export default function HomePage() {
             <Navbar />
 
             <main id="main-content" className="max-w-7xl mx-auto w-full px-4 py-8 md:py-10 space-y-12 flex-1">
-                <section className="relative isolate min-h-[500px] md:min-h-[540px] border-4 border-frame shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden bg-stone-900">
+                <section className="home-hero relative isolate min-h-[500px] md:min-h-[540px] border-4 border-frame shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden bg-stone-900">
                     <Image
                         src={storeSettings.mainHeroBanner || "/header.png"}
                         alt=""
@@ -65,17 +67,21 @@ export default function HomePage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+                    {christmas && <>
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#09291e]/80 via-[#09291e]/40 to-transparent" />
+                        <div className="christmas-snow" aria-hidden="true" />
+                    </>}
 
                     <div className="relative z-10 min-h-[500px] md:min-h-[540px] grid md:grid-cols-[1.1fr_.9fr] items-center gap-4 md:gap-8 px-6 py-10 sm:px-10 md:px-14">
                         <div className="space-y-6 max-w-2xl text-center md:text-left">
-                            <p className="inline-block border-2 border-cyan-300/70 bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-cyan-200">
-                                Modded Minecraft Network
+                            <p className={`inline-block px-3 py-2 text-xs font-bold uppercase tracking-[.16em] ${christmas ? "christmas-greeting" : "border-2 border-cyan-300/70 bg-black/40 text-cyan-200"}`}>
+                                {christmas ? "Christmas at RX-Gaming" : "Modded Minecraft Network"}
                             </p>
                             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight text-white [text-shadow:4px_4px_0px_#000]">
-                                Find your next <span className="text-[#ffcc00]">world.</span>
+                                {christmas ? <>Your next <span className="text-[#f5cf65]">winter adventure.</span></> : <>Find your next <span className="text-[#ffcc00]">world.</span></>}
                             </h1>
                             <p className="max-w-xl mx-auto md:mx-0 text-sm sm:text-base leading-relaxed text-white/90 [text-shadow:2px_2px_0px_#000]">
-                                Choose your adventure across Insanecraft and RLCraft, then jump in with the RX-Gaming community.
+                                {christmas ? "Gather your friends and make this Christmas a little more blocky. Explore Insanecraft, RLCraft and our new All the Mods 10 TTS server." : "Choose your adventure across Insanecraft, RLCraft and All the Mods 10 TTS, then jump in with the RX-Gaming community."}
                             </p>
                             <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-1">
                                 <Link href="#select-server" className="action-button uppercase">Explore servers <span aria-hidden="true">↓</span></Link>
@@ -88,7 +94,7 @@ export default function HomePage() {
                                 <span aria-hidden="true">↗</span>
                             </Link>
                         </div>
-                        <div className="hidden md:flex items-center justify-center">
+                        <div className="relative hidden md:flex items-center justify-center">
                             <Image
                                 src={storeSettings.logoImage}
                                 alt={`${storeSettings.serverName} logo`}
@@ -98,6 +104,7 @@ export default function HomePage() {
                                 className="w-full max-w-[400px] h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
                                 priority
                             />
+                            {christmas && <ChristmasTree />}
                         </div>
                     </div>
                 </section>
@@ -106,12 +113,12 @@ export default function HomePage() {
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[.18em] text-accent">Check before you join</p>
-                            <h2 id="network-status-heading" className="mt-2 text-2xl sm:text-3xl font-black uppercase border-l-8 border-[#22D3EE] pl-4">Network status</h2>
+                            <h2 id="network-status-heading" className="mt-2 text-2xl sm:text-3xl font-black uppercase border-l-8 border-accent pl-4">Network status</h2>
                         </div>
                         <p className="text-xs text-muted">Status may be cached for up to five minutes.</p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {realms.map((server) => (
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        {servers.map((server) => (
                             <article key={server.id} className="bg-surface border-4 border-frame p-4 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-wrap items-center justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5">
                                 <div className="flex flex-wrap items-center gap-3">
                                     <h3 className="text-lg font-bold uppercase tracking-wide">{server.name}</h3>
@@ -127,7 +134,7 @@ export default function HomePage() {
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[.18em] text-accent">Pick your adventure</p>
-                            <h2 id="game-modes-heading" className="mt-2 text-2xl sm:text-3xl font-black uppercase border-l-8 border-[#22D3EE] pl-4">Explore our worlds</h2>
+                            <h2 id="game-modes-heading" className="mt-2 text-2xl sm:text-3xl font-black uppercase border-l-8 border-accent pl-4">Explore our worlds</h2>
                         </div>
                         <Link href="/server-details" className="font-bold underline underline-offset-4 hover:text-accent">How to join →</Link>
                     </div>
@@ -159,7 +166,7 @@ export default function HomePage() {
                                 <>
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/5 transition-opacity group-hover:from-black/90" />
                                     <div className="relative z-10 mt-auto p-5 sm:p-6">
-                                        <div className="flex items-center justify-between gap-3">
+                                        <div className="flex flex-wrap items-center justify-between gap-3">
                                             <h3 className={`text-2xl sm:text-3xl font-black uppercase text-white [text-shadow:2px_2px_0px_#000] ${mode.active ? "group-hover:text-[#ffcc00]" : ""}`}>{mode.name}</h3>
                                             <span className={`shrink-0 border-2 px-2 py-1 text-[10px] font-bold uppercase ${mode.active ? "border-cyan-200 bg-cyan-950/80 text-cyan-100" : "border-white/50 bg-black/60 text-white/80"}`}>
                                                 {mode.active ? "Available" : "In development"}
@@ -177,7 +184,7 @@ export default function HomePage() {
                                     href={`/${mode.id}`}
                                     className="group relative flex min-h-[250px] sm:min-h-[280px] overflow-hidden border-4 border-frame bg-stone-900 text-left shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] focus-visible:outline-offset-4"
                                 >
-                                    <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `url('${mode.banner}')` }} />
+                                    <Image src={mode.banner} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 620px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                                     {content}
                                 </Link>
                             ) : (

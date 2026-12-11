@@ -100,3 +100,17 @@ the option optional, to avoid completing the order without the expected role.
 Role assignment remains controlled by the package's Tebex Discord Actions and
 the existing Tebex bot. The buyer must join the server; the bot needs Manage
 Roles permission and a role above each rank role. No new bot is required.
+
+CHRISTMAS THEME
+seasonalTheme in store-settings.json is set to "christmas". Change it to "none"
+and redeploy to restore the regular colours and homepage greeting. Christmas
+colours support both light and dark mode. Snow, lights and the tree are static,
+decorative elements; the existing RX-G coupon announcement keeps its pulse.
+
+ALL THE MODS 10: TO THE SKY
+The live listing is /atm10-tts. Its address, Minecraft version and official
+modpack link live in lib/servers.ts: play.rx-gaming.online:25569, Java 1.21.1.
+The homepage, server directory, profile and status endpoint use this shared
+configuration. The exact modpack release is not yet pinned; players are directed
+to Discord to confirm it before joining. This is a server listing only. Tebex
+realms remain in lib/realms.ts; add shop categories only when configured in Tebex.
