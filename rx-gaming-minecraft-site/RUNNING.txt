@@ -66,9 +66,12 @@ The announcement endpoint can cache current sale status for up to one minute.
 Coupon codes entered at checkout are always checked with Tebex, so new codes
 do not require website edits or a redeploy. The Headless API does not provide
 a public list of coupon codes, so private/restricted codes are not advertised
-automatically. The public coupon advert is configured with announcementCoupon
-in store-settings.json (currently RX-G); update or clear it when that campaign
-changes. It is displayed independently of automatic package sale detection.
+automatically. In store-settings.json, announcementCoupon and
+announcementPercentOff advertise RXMAS for 25% off. Update both when the
+campaign changes. Clear the code to hide the offer or set the percentage to 0
+to advertise a code without a percentage. The banner fills in the voucher form
+when clicked. Tebex checks the coupon at checkout and calculates the discount.
+Automatic package sales are shown separately.
 For a storewide coupon, check Engagement > Coupons > Effective On in Tebex
 and any package exclusions. Tebex controls applicability and usage limits;
 the website shows its rejection reason and cannot override those settings.
@@ -108,7 +111,7 @@ colours support both light and dark mode. Snow falls across the site and the
 header lights twinkle at staggered intervals. Effects: On/Off beside the lights
 controls both and saves each visitor's choice locally. Reduced-motion settings
 automatically disable them. Snow ignores clicks and uses fewer flakes on mobile.
-The tree stays static; the existing RX-G coupon announcement keeps its pulse.
+The tree stays static and the coupon announcement keeps its pulse.
 
 ALL THE MODS 10: TO THE SKY
 The live listing is /atm10-tts. Its address, Minecraft version and official

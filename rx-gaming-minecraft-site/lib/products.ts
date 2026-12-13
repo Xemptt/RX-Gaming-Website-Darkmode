@@ -32,8 +32,6 @@ export const REWARD_THRESHOLD = productsData.rewardThreshold;
 export const rewardProduct = productsData.rewardProduct as Product;
 export const products = productsData.products as Product[];
 
-export const marqueeText = productsData.marqueeText || "https://discord.gg/DgPSGVZDUr";
-
 export const mappings = productsData.mappings as {
     modes: { mode: ProductMode; keywords: string[] }[];
     categories: { category: ProductCategory; keywords: string[] }[];

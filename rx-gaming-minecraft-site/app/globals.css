@@ -38,8 +38,59 @@
   --foreground: #faf5e6; --muted: #c1d0c3; --line: #3b5748; --frame: #5e7c62;
   --accent: #f5d481; --accent-soft: #373220; --accent-border: #9a8450; --error: #ffb1ae;
 }
-:root[data-season="christmas"] .announcement-bar { background: #781f2c; }
-:root[data-season="christmas"] .store-announcement { color: #fff4d2; }
+.announcement-bar {
+  background: #1e1b4b; color: #fff; text-align: center; font-size: .875rem;
+  font-weight: bold; text-transform: uppercase;
+}
+.announcement-content, .store-announcement, .christmas-sale, .coupon-offer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+}
+.announcement-content { gap: .25rem 1.5rem; padding: .375rem 1rem; }
+.store-announcement { gap: .25rem 1rem; min-height: 44px; }
+.christmas-sale, .coupon-offer { gap: .5rem; }
+.coupon-offer strong { font-size: 1.15rem; color: #ffe284; }
+.coupon-ticket {
+  background: #ffdc70; color: #391622; border: 2px solid #fff0ba;
+  padding: .3rem .55rem; line-height: 1.1; letter-spacing: .08em;
+  box-shadow: 0 3px #630e22; text-shadow: none;
+}
+.store-announcement:hover .coupon-ticket, .store-announcement:focus-visible .coupon-ticket {
+  background: #fff2bf; text-decoration: underline; text-underline-offset: 3px;
+}
+.announcement-extra { color: #fff4da; font-size: .75rem; overflow-wrap: anywhere; }
+.announcement-extra:hover { text-decoration: underline; text-underline-offset: 4px; }
+.announcement-bar a:focus-visible { outline-color: #fff !important; outline-offset: 2px; }
+:root[data-season="christmas"] .announcement-bar {
+  background:
+    repeating-linear-gradient(135deg, #fff1d6 0 10px, #b72037 10px 20px) top / 100% 4px no-repeat,
+    url("/christmas-stitches.svg") left center / 100px 42px repeat-x,
+    linear-gradient(90deg, #75152a, #a51c31 48%, #75152a);
+  padding-top: 4px; border-bottom: 2px solid #e1af54;
+}
+:root[data-season="christmas"] .announcement-content {
+  background: linear-gradient(90deg, transparent, #8b192d 16%, #a51c31 50%, #8b192d 84%, transparent);
+}
+@media (max-width: 1279px) {
+  :root[data-season="christmas"] .announcement-content { background: #921a2e; }
+}
+.christmas-sale { color: #fff8e6; letter-spacing: .06em; }
+.christmas-sale svg { flex: none; }
+@media (min-width: 1080px) {
+  .announcement-extra { border-left: 2px solid #ffe4a666; padding-left: 1.5rem; }
+}
+@media (max-width: 1079px) {
+  .announcement-content { gap: .375rem 1.25rem; padding: .5rem .75rem; }
+  .store-announcement { flex-basis: 100%; }
+  .announcement-extra { font-size: .7rem; }
+}
+@media (max-width: 520px) {
+  .store-announcement { flex-direction: column; gap: .25rem; }
+  .christmas-sale { font-size: .75rem; }
+  .christmas-sale svg { width: 24px; height: 24px; }
+  .coupon-offer { gap: .4rem; font-size: .8rem; }
+  .coupon-offer strong { font-size: 1rem; }
+  .announcement-extra { font-size: .65rem; }
+}
 :root[data-season="christmas"] .action-button { background: #f5cf65; }
 :root[data-season="christmas"] .action-button:hover { background: #ffe6a3; }
 .christmas-decoration-bar {
