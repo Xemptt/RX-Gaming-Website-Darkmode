@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { announcementTimeLeftMs } from "@/lib/announcement";
 import settings from "@/store-settings.json";
 
 function ChristmasGift() {
@@ -19,11 +20,66 @@ function ChristmasGift() {
   </svg>;
 }
 
-export default function StoreAnnouncement() {
-  const [onSale, setOnSale] = useState(false);
+function SaleCountdown({ seconds }: { seconds: number }) {
+  const parts = [
+    { value: Math.floor(seconds / 86400), unit: "day" },
+    { value: Math.floor(seconds / 3600) % 24, unit: "hour" },
+    { value: Math.floor(seconds / 60) % 60, unit: "minute" },
+    { value: seconds % 60, unit: "second" },
+  ];
+  const label = parts.map(({ value, unit }) => `${value} ${unit}${value === 1 ? "" : "s"}`).join(", ");
+  return <span className="sale-countdown" role="timer" aria-label={`Ends in ${label}`}>
+    Ends in
+    {parts.map(({ value, unit }) => (
+      <span key={unit}><b>{String(value).padStart(2, "0")}</b>{unit[0]}</span>
+    ))}
+  </span>;
+}
+
+function CouponAnnouncement() {
   const christmas = settings.seasonalTheme === "christmas";
   const code = settings.announcementCoupon;
   const percent = settings.announcementPercentOff;
+  // Wait for the browser clock before showing a timed offer on a static page.
+  const [seconds, setSeconds] = useState<number | null>(settings.announcementEndsAt ? 0 : null);
+
+  useEffect(() => {
+    if (!code || !settings.announcementEndsAt) return;
+    let timer: number;
+    function update() {
+      window.clearTimeout(timer);
+      const remaining = announcementTimeLeftMs(Date.now());
+      if (remaining === null) return;
+      setSeconds(Math.ceil(remaining / 1000));
+      if (remaining > 0 && !document.hidden) {
+        // Align ticks to the deadline, even after a delayed frame or a sleeping tab.
+        timer = window.setTimeout(update, remaining % 1000 || 1000);
+      }
+    }
+    update();
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("pageshow", update);
+    };
+  }, [code]);
+
+  if (!code || seconds === 0) return null;
+  return <Link href={{ pathname: "/voucher", query: { code } }} className="store-announcement">
+    {christmas && <span className="christmas-sale"><ChristmasGift />Christmas sale</span>}
+    <span className="coupon-offer">
+      {percent > 0 && <strong>{percent}% off</strong>}
+      <span>{percent > 0 ? "with code" : "Use code"}</span>
+      <span className="coupon-ticket">{code}</span>
+    </span>
+    {seconds !== null && <SaleCountdown seconds={seconds} />}
+  </Link>;
+}
+
+export default function StoreAnnouncement() {
+  const [onSale, setOnSale] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,14 +113,7 @@ export default function StoreAnnouncement() {
 
   return <aside className="announcement-bar" aria-label="Store announcements">
     <div className="announcement-content">
-      {code && <Link href={{ pathname: "/voucher", query: { code } }} className="store-announcement">
-        {christmas && <span className="christmas-sale"><ChristmasGift />Christmas sale</span>}
-        <span className="coupon-offer">
-          {percent > 0 && <strong>{percent}% off</strong>}
-          <span>{percent > 0 ? "with code" : "Use code"}</span>
-          <span className="coupon-ticket">{code}</span>
-        </span>
-      </Link>}
+      <CouponAnnouncement />
       {onSale && <Link href="/store/main" className="announcement-extra underline underline-offset-4">View sale items</Link>}
       {settings.marqueeText && <a className="announcement-extra" href={settings.discordLink} target="_blank" rel="noopener noreferrer">
         {settings.marqueeText}

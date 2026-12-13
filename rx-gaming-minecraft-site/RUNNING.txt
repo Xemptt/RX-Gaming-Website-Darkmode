@@ -67,10 +67,13 @@ Coupon codes entered at checkout are always checked with Tebex, so new codes
 do not require website edits or a redeploy. The Headless API does not provide
 a public list of coupon codes, so private/restricted codes are not advertised
 automatically. In store-settings.json, announcementCoupon and
-announcementPercentOff advertise RXMAS for 25% off. Update both when the
-campaign changes. Clear the code to hide the offer or set the percentage to 0
-to advertise a code without a percentage. The banner fills in the voucher form
-when clicked. Tebex checks the coupon at checkout and calculates the discount.
+announcementPercentOff advertise RXMAS for 25% off. The countdown ends at
+announcementEndsAt (2027-01-03T13:15:00Z, 13:15 UK time on 3 January 2027).
+At that instant the offer disappears and its link stops prefilling the voucher
+form. For the next campaign, update the code, percentage and deadline together.
+Use an ISO timestamp with a time zone, or "" for an offer without a countdown.
+Clear the code to hide the offer or set the percentage to 0 to omit the percentage.
+Set the coupon expiry separately in Tebex, which validates the code at checkout.
 Automatic package sales are shown separately.
 For a storewide coupon, check Engagement > Coupons > Effective On in Tebex
 and any package exclusions. Tebex controls applicability and usage limits;

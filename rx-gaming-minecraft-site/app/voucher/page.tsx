@@ -5,13 +5,16 @@ import Image from "next/image";
 import voucher from "@/public/voucher.png";
 import Navbar from "@/component/navbar";
 import Footer from "@/component/footer";
+import { announcementTimeLeftMs } from "@/lib/announcement";
 import settings from "@/store-settings.json";
 
 // Only the advertised coupon can be prefilled. Gift cards never go in a URL.
 function BannerCoupon({ onSelect }: { onSelect: (code: string) => void }) {
   const code = useSearchParams().get("code");
   useEffect(() => {
-    if (code && code === settings.announcementCoupon) onSelect(code);
+    if (code && code === settings.announcementCoupon && announcementTimeLeftMs(Date.now()) !== 0) {
+      onSelect(code);
+    }
   }, [code, onSelect]);
   return null;
 }

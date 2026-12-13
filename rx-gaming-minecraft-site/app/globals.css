@@ -57,6 +57,16 @@
 .store-announcement:hover .coupon-ticket, .store-announcement:focus-visible .coupon-ticket {
   background: #fff2bf; text-decoration: underline; text-underline-offset: 3px;
 }
+.sale-countdown {
+  display: inline-flex; gap: .45rem; align-items: baseline; white-space: nowrap;
+  background: #16081770; border: 1px solid #ffe4a666; padding: .25rem .55rem;
+  font-size: .75rem; line-height: 1.25; color: #fff4da; text-shadow: none;
+}
+.sale-countdown span { text-transform: lowercase; }
+.sale-countdown b {
+  display: inline-block; min-width: 2ch; margin-right: .12rem; font-size: .95rem;
+  font-variant-numeric: tabular-nums; text-align: right; color: #ffe284;
+}
 .announcement-extra { color: #fff4da; font-size: .75rem; overflow-wrap: anywhere; }
 .announcement-extra:hover { text-decoration: underline; text-underline-offset: 4px; }
 .announcement-bar a:focus-visible { outline-color: #fff !important; outline-offset: 2px; }
@@ -75,10 +85,10 @@
 }
 .christmas-sale { color: #fff8e6; letter-spacing: .06em; }
 .christmas-sale svg { flex: none; }
-@media (min-width: 1080px) {
-  .announcement-extra { border-left: 2px solid #ffe4a666; padding-left: 1.5rem; }
+@media (min-width: 1280px) {
+  .announcement-extra:not(:first-child) { border-left: 2px solid #ffe4a666; padding-left: 1.5rem; }
 }
-@media (max-width: 1079px) {
+@media (max-width: 1279px) {
   .announcement-content { gap: .375rem 1.25rem; padding: .5rem .75rem; }
   .store-announcement { flex-basis: 100%; }
   .announcement-extra { font-size: .7rem; }

@@ -2,6 +2,26 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {loadTs}=require("./load-ts.cjs");
 
+function countdown(announcementEndsAt) {
+  return loadTs("lib/announcement.ts", {
+    "@/store-settings.json": {announcementEndsAt},
+  }).announcementTimeLeftMs;
+}
+
+test("the coupon and voucher prefill expire at the exact deadline in every time zone",()=>{
+  const timeLeft = countdown("2027-01-03T13:15:00Z");
+  const end = Date.parse("2027-01-03T08:15:00-05:00");
+  assert.equal(timeLeft(end - 86400000), 86400000);
+  assert.equal(timeLeft(end - 1), 1);
+  assert.equal(timeLeft(end), 0);
+  assert.equal(timeLeft(end + 1), 0);
+});
+
+test("an empty deadline keeps the coupon untimed and an invalid one hides it",()=>{
+  assert.equal(countdown("")(0), null);
+  assert.equal(countdown("invalid")(0), 0);
+});
+
 test("sale flags follow Tebex discounts while retaining the returned price",async()=>{
   const originalFetch=global.fetch;
   const originalToken=process.env.TEBEX_PUBLIC_TOKEN;
