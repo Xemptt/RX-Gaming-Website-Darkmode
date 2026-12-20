@@ -1,7 +1,7 @@
 import productsData from "./products.json";
 
 export type ProductCategory = "packages" | "ranks" | "other";
-export type ProductMode = "anarchy" | "survival" | "skywars" | "practice" | "all";
+export type ProductMode = "anarchy" | "survival" | "atm10-tts" | "skywars" | "practice" | "all";
 
 export type ProductContent = {
     label: string;

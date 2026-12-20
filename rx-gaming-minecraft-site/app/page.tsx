@@ -38,7 +38,7 @@ export default function HomePage() {
         {
             id: atm10Tts.id,
             name: atm10Tts.name,
-            banner: "/atm10-skyblock.webp",
+            banner: atm10Tts.banner,
             active: true,
             summary: atm10Tts.summary,
         },

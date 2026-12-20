@@ -1,6 +1,10 @@
+import settings from "../store-settings.json";
+import { atm10Tts, insanecraft, rlcraft } from "./servers";
+
 export const realms = [
-  { id: "insanecraft", name: "Insanecraft", mode: "anarchy", host: "mc.biccys.uk", port: 25567, version: "1.12.2" },
-  { id: "rlcraft", name: "RLCraft", mode: "survival", host: "play.rx-gaming.online", port: 25565, version: "1.12.2" },
+  { ...insanecraft, mode: "anarchy", banner: settings.insanecraftBanner },
+  { ...rlcraft, mode: "survival", banner: settings.rlcraftBanner },
+  { ...atm10Tts, mode: atm10Tts.id },
 ] as const;
 export function getRealm(slug: string) {
   const normalized = slug.toLowerCase();

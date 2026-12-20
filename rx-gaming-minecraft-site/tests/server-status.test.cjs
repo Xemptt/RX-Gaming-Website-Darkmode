@@ -1,7 +1,9 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {loadTs}=require("./load-ts.cjs");
-test("ATM10 TTS status uses its configured port without exposing a new Tebex realm",async()=>{
+test("ATM10 TTS has a single server listing and uses its configured port",async()=>{
+  const {servers}=loadTs("lib/servers.ts");
+  assert.equal(servers.filter(server=>server.id==="atm10-tts").length,1);
   const oldFetch=global.fetch;
   try{
     global.fetch=async url=>{
@@ -12,8 +14,6 @@ test("ATM10 TTS status uses its configured port without exposing a new Tebex rea
     const response=await GET(new Request("http://localhost/api/server-status?server=atm10-tts"));
     assert.equal(response.status,200);
     assert.deepEqual(await response.json(),{online:true,playersOnline:3,maxPlayers:30,playerNames:[]});
-    const {GET:catalog}=loadTs("app/api/tebex/catalog/route.ts");
-    assert.equal((await catalog(new Request("http://localhost/api/tebex/catalog?realm=atm10-tts"))).status,400);
   }finally{global.fetch=oldFetch;}
 });
 test("status only queries configured addresses, preserves ports and caches simultaneous requests",async()=>{

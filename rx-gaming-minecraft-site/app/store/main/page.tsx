@@ -1,9 +1,7 @@
-"use client";
-
-/* FIX: Upgraded directory tracking jumps to three steps back ('../../../') to cleanly clear out deep folder nesting errors under Next.js Turbopack! */
-import Navbar from "../../../component/navbar";
-import Footer from "../../../component/footer";
-import storeSettings from "../../../store-settings.json";
+import Navbar from "@/component/navbar";
+import Footer from "@/component/footer";
+import { realms } from "@/lib/realms";
+import storeSettings from "@/store-settings.json";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,23 +16,12 @@ type RealmRegion = {
 
 export default function StoreMainPage() {
     const regions: RealmRegion[] = [
-        {
-            id: 'insanecraft',
-            name: 'Insanecraft',
-            banner: storeSettings.insanecraftBanner || '/header.png',
+        ...realms.map(({id, name, banner}) => ({
+            id, name, banner: banner || '/header.png',
             active: true,
             statusText: 'CLICK TO ENTER STORE',
-            storeUrl: "/store/insanecraft"
-        },
-        {
-            id: 'rlcraft',
-            name: 'RLCraft',
-            banner: storeSettings.rlcraftBanner || '/header.png',
-            active: true,
-            statusText: 'CLICK TO ENTER STORE',
-            storeUrl: "/store/rlcraft"
-        },
-        { id: 'practice', name: 'COMING SOON...', banner: storeSettings.comingSoonBanner || '/header.png', active: false, statusText: 'UNDER DEVELOPMENT', storeUrl: "#" },
+            storeUrl: `/store/${id}`
+        })),
         { id: 'skywars', name: 'COMING SOON...', banner: storeSettings.comingSoonBanner || '/header.png', active: false, statusText: 'UNDER DEVELOPMENT', storeUrl: "#" },
     ];
 

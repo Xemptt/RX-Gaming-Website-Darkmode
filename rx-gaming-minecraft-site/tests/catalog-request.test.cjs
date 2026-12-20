@@ -2,6 +2,60 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadTs } = require("./load-ts.cjs");
 const {readJsonBody,clientIp,checkoutOrigin}=loadTs("lib/request.ts");
+test("ATM10 previews are separate from published products and follow each Tebex ID",async()=>{
+  const oldFetch=global.fetch;
+  const oldToken=process.env.TEBEX_PUBLIC_TOKEN;
+  try {
+    process.env.TEBEX_PUBLIC_TOKEN="test-only-token";
+    const atm={id:3530306,name:"ATM10 To the Sky",slug:"atm10-to-the-sky",packages:[]};
+    const item=(id,name,total_price=8)=>({id,name,total_price,currency:"GBP"});
+    const categories=[
+      atm,
+      {name:"RLCraft",packages:[item(12,"Warlord")]},
+      {name:"Insanecraft",packages:[item(13,"Extreme")]},
+      {name:"NETWORK SUBSCRIPTIONS",packages:[item(14,"SUPPORTER")]},
+    ];
+    global.fetch=async()=>Response.json({data:categories});
+    const {GET}=loadTs("app/api/tebex/catalog/route.ts",{"next/server":{NextResponse:Response}});
+    const catalog=async (realm="")=>{
+      const res=await GET(new Request("https://example.test/api/tebex/catalog"+(realm?"?realm="+realm:"")));
+      assert.equal(res.status,200);
+      return (await res.json()).products;
+    };
+    const {atmStoreSections}=loadTs("lib/atm-packages.ts");
+    const sections=async()=>atmStoreSections(await catalog("atm10-tts"));
+    const initial=await sections();
+    assert.deepEqual(initial.packages,[]);
+    assert.deepEqual(initial.network.map(p=>p.id),["14"]);
+    assert.deepEqual(initial.previews.map(p=>[p.id,p.name,p.price]),[
+      ["7894753","Bronze Donator",5],["7894758","Silver Donator",10],
+      ["7894761","Gold Donator",20],["7894763","VIP",30],
+    ]);
+    assert.deepEqual((await catalog()).map(p=>p.id),["12","13","14"]);
+
+    atm.packages.push({...item(7894758,"Silver Donator",12),disable_quantity:true,description:"Live perks",image:"https://example.test/silver.png"});
+    const partial=await sections();
+    assert.equal(partial.packages.length,1);
+    assert.equal(partial.packages[0].price,12);
+    assert.equal(partial.packages[0].disableQuantity,true);
+    assert.equal(partial.packages[0].description,"Live perks");
+    assert.equal(partial.packages[0].img,"/ranks/atm10-tts/rank-silver.webp");
+    assert.equal((await catalog()).find(p=>p.id==="7894758").img,partial.packages[0].img);
+    assert.deepEqual(partial.previews.map(p=>p.id),["7894753","7894761","7894763"]);
+    atm.packages.push(item(7894753,"Bronze Donator"),item(7894761,"Gold Donator"),item(7894763,"VIP"),item(15,"New bundle"));
+    categories.push({name:"Ranks",parent:{name:"All the Mods 10 TTS"},packages:[item(16,"Survival")]});
+    const live=await sections();
+    assert.equal(live.previews.length,0);
+    assert.deepEqual(live.packages.map(p=>p.id),["7894758","7894753","7894761","7894763","15","16"]);
+    assert.deepEqual((await catalog("rlcraft")).map(p=>p.id),["12","14"]);
+    assert.deepEqual((await catalog("insanecraft")).map(p=>p.id),["13","14"]);
+    atm.packages=[];
+    assert.equal((await sections()).previews.length,4);
+  } finally {
+    global.fetch=oldFetch;
+    if(oldToken===undefined)delete process.env.TEBEX_PUBLIC_TOKEN;else process.env.TEBEX_PUBLIC_TOKEN=oldToken;
+  }
+});
 test("catalog endpoint provides current full cart catalog and rejects invalid realm filters", async () => {
   let fullRequests = 0;
   let realmRequests = 0;

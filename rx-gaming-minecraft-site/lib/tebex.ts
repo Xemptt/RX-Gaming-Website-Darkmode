@@ -1,5 +1,6 @@
 import type { Product, ProductCategory, ProductMode } from "./products";
 import { getRealm } from "./realms";
+import { atmPackages } from "./atm-packages";
 
 export class StoreUnavailableError extends Error {
   constructor(message: string, public status?: number, public detail?: string) { super(message); }
@@ -70,16 +71,22 @@ export async function tebexRequest(path: string, init: RequestInit = {}) {
   return data;
 }
 export function getServerModeLabel(mode: string) { return getRealm(mode)?.name || "Network"; }
-type Category = {
-  name: string; slug?: string; parent?: { name?: string; slug?: string } | null;
+type CategoryInfo = { id?: number; name?: string; slug?: string | null };
+type Category = CategoryInfo & {
+  name: string; parent?: CategoryInfo | null;
   packages?: Array<{ id: number; name: string; description?: string | null; total_price: number; discount?: number; currency: string; image?: string | null; disable_quantity?: boolean; type?: string }>;
 };
 function detectMode(text: string): ProductMode {
+  if (/\b(?:atm|all[\s-]*the[\s-]*mods)[\s-]*10(?:[\s-]*(?:tts|to[\s-]*the[\s-]*sky))?\b/i.test(text)) return "atm10-tts";
   if (/insanecraft|\binsane\b|\banarchy\b/i.test(text)) return "anarchy";
   if (/rlcraft|\bsurvival\b/i.test(text)) return "survival";
   if (/skywars/i.test(text)) return "skywars";
   if (/practice/i.test(text)) return "practice";
   return "all";
+}
+function categoryMode(category?: CategoryInfo | null): ProductMode {
+  if (category?.id === 3530306) return "atm10-tts";
+  return detectMode([category?.name, category?.slug].join(" "));
 }
 const rankArtwork: Array<{ name: RegExp; slug: string }> = [
   { name: /\b(?:extreme|adventurer)\b/i, slug: "extreme" },
@@ -184,13 +191,14 @@ export async function fetchCatalog(signal?: AbortSignal): Promise<Product[]> {
   const result = new Map<string, Product>();
   for (const category of json.data as Category[]) {
     if (!category || typeof category.name !== "string" || !Array.isArray(category.packages)) continue;
-    const parentMode = detectMode(`${category.parent?.name || ""} ${category.parent?.slug || ""}`);
-    const mode = parentMode !== "all" ? parentMode : detectMode(`${category.name} ${category.slug || ""}`);
+    const parentMode = categoryMode(category.parent);
+    const mode = parentMode !== "all" ? parentMode : categoryMode(category);
     const kind: ProductCategory = /rank|vip/i.test(category.name) ? "ranks" : /package|bundle/i.test(category.name) ? "packages" : "other";
     for (const pkg of category.packages) {
       if (!pkg || !Number.isSafeInteger(pkg.id) || pkg.id <= 0 || typeof pkg.name !== "string" || !Number.isFinite(pkg.total_price) || pkg.total_price < 0 || !/^[A-Z]{3}$/.test(pkg.currency)) continue;
       const id = String(pkg.id);
-      const productMode = mode !== "all" ? mode : detectMode(pkg.name);
+      const atmRank = atmPackages.find(rank => rank.id === id);
+      const productMode = atmRank ? "atm10-tts" : mode !== "all" ? mode : detectMode(pkg.name);
       const existing = result.get(id);
       if (existing) {
         const modes = new Set(Array.isArray(existing.mode) ? existing.mode : [existing.mode]);
@@ -203,8 +211,8 @@ export async function fetchCatalog(signal?: AbortSignal): Promise<Product[]> {
         price: pkg.total_price, currency: pkg.currency,
         disableQuantity: pkg.disable_quantity === true, recurring: pkg.type === "subscription",
         isPromo: typeof pkg.discount === "number" && Number.isFinite(pkg.discount) && pkg.discount > 0,
-        category: kind, mode: productMode, color: "#7C3AED",
-        img: typeof pkg.image === "string" && /^https:\/\//.test(pkg.image) ? pkg.image : "/1.png",
+        category: atmRank ? "ranks" : kind, mode: productMode, color: "#7C3AED",
+        img: atmRank?.img ?? (typeof pkg.image === "string" && /^https:\/\//.test(pkg.image) ? pkg.image : "/1.png"),
       });
     }
   }

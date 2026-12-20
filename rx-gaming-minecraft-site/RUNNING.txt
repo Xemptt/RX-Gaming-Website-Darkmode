@@ -82,6 +82,15 @@ the website shows its rejection reason and cannot override those settings.
 The old sample products.json is retained as source reference, not a catalog
 or checkout fallback. Live numeric package IDs are revalidated server-side.
 
+ATM10 TO THE SKY STORE
+The /store/atm10-tts page uses the ATM10 To the Sky category (3530306).
+The four entries in lib/atm-packages.ts are display-only previews. For each
+ID missing from the public catalogue, the page shows the planned price and
+“Coming soon”. When Tebex publishes that ID the live listing replaces the
+preview on the next refresh. Only published items can enter checkout.
+Remove the preview entry if a rank is retired or its ID is replaced.
+Confirm the ATM10 server connection and delivery before enabling the ranks.
+
 DISCORD RANK DELIVERY
 Create an application in https://discord.com/developers/applications and open
 OAuth2. Register this exact redirect for production:

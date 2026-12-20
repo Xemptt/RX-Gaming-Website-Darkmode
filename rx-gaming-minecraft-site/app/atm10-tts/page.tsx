@@ -18,13 +18,16 @@ export default function Atm10TtsPage() {
     <main id="main-content" className="max-w-7xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
       <Link href="/server-details" className="inline-block text-sm font-bold underline underline-offset-4 hover:text-accent">← All servers</Link>
       <section className="relative isolate overflow-hidden border-4 border-frame bg-[#102b4a] shadow-[6px_6px_0_#000]">
-        <Image src="/atm10-skyblock.webp" alt="" fill sizes="(max-width: 767px) 960px, (max-width: 1279px) 100vw, 1248px" className="object-cover object-[65%_center] lg:object-center" priority />
+        <Image src={atm10Tts.banner} alt="" fill sizes="(max-width: 767px) 960px, (max-width: 1279px) 100vw, 1248px" className="object-cover object-[65%_center] lg:object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071c2e]/95 via-[#071c2e]/75 to-transparent" />
         <div className="relative space-y-5 p-6 py-12 sm:p-12 lg:py-20 max-w-2xl text-white">
           <p className="inline-block border-2 border-emerald-300 bg-emerald-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-100">Now available · Modded skyblock</p>
           <h1 className="text-3xl sm:text-5xl font-black uppercase leading-tight">All the Mods 10<span className="block text-[#f5cf65]">To the Sky</span></h1>
           <p className="text-sm sm:text-base leading-relaxed text-white/90">{atm10Tts.summary}</p>
-          <a href="#join" className="action-button">Join the server ↓</a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a href="#join" className="action-button">Join the server ↓</a>
+            <Link href={`/store/${atm10Tts.id}`} className="font-bold underline underline-offset-4 hover:text-cyan-200">Browse ATM10 packages →</Link>
+          </div>
         </div>
       </section>
       <div className="grid lg:grid-cols-2 gap-8 items-start">
