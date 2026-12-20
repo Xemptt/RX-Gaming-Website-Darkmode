@@ -129,9 +129,13 @@ ALL THE MODS 10: TO THE SKY
 The live listing is /atm10-tts. Its address, Minecraft version and official
 modpack link live in lib/servers.ts: play.rx-gaming.online:25569, Java 1.21.1.
 The homepage, server directory, profile and status endpoint use this shared
-configuration. The exact modpack release is not yet pinned; players are directed
-to Discord to confirm it before joining. This is a server listing only. Tebex
-realms remain in lib/realms.ts; add shop categories only when configured in Tebex.
+configuration. The profile links to /store/atm10-tts and directs players
+to Discord to confirm the pack release before joining.
+
+To update the ATM10 TTS profile, edit atm10TtsBannedItems in store-settings.json.
+Use [] when no items are banned. For a list, use one quoted item ID per entry,
+for example ["modid:first_item", "modid:second_item"]. Redeploy the website
+after editing. Configure the restrictions separately on the Minecraft server.
 
 ONLINE PLAYER LISTS
 Click a Network status card on the homepage to expand its online player names.
