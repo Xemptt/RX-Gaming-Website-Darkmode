@@ -16,20 +16,18 @@ export default function ServerConnection({ server, profile = false }: { server: 
     }
   };
 
-  if (profile) return <div id="join" className="scroll-mt-6 border-4 border-frame bg-[#22D3EE]/10 px-4 py-5 md:px-3 lg:px-4 shadow-[6px_6px_0_#000] text-center">
-    <h2 className="font-black uppercase text-xs text-muted mb-2">Server address</h2>
-    <p className="font-black text-sm md:text-xs lg:text-sm text-foreground bg-surface border-2 border-frame py-2 select-all break-all">{address}</p>
-    <button type="button" onClick={() => void copy()} aria-label={`Copy ${server.name} IP`}
-      className="mt-1 py-2 text-xs text-muted font-bold uppercase underline underline-offset-4 hover:text-accent">
-      Copy IP address
-    </button>
-    <p role="status" className="mt-2 text-xs text-muted empty:hidden">{message}</p>
-  </div>;
-
-  return <div className="space-y-4">
-    <ServerCounter serverId={server.id} serverName={server.name} />
-    <p className="font-bold select-all break-all border-2 border-line bg-surface-muted p-3">{address}</p>
-    <button type="button" className="action-button" onClick={() => void copy()}>Copy {server.name} IP</button>
-    <p role="status" className="text-xs text-muted min-h-4">{message}</p>
+  return <div id={profile ? "join" : undefined} className={profile ? "panel flex flex-col gap-4 scroll-mt-6" : "flex flex-col gap-3 mt-auto"}>
+    {profile ? <h2 className="font-bold text-lg">Server address</h2> :
+      <ServerCounter serverId={server.id} serverName={server.name} />}
+    <div className="flex items-center gap-1 pl-3 pr-1 py-1 bg-surface-muted border border-line">
+      <p className="flex-1 text-sm xl:text-base font-semibold select-all break-all">{address}</p>
+      <button type="button" onClick={() => void copy()} aria-label={`Copy ${server.name} IP`}
+        title="Copy IP address" className="shrink-0 size-11 grid place-items-center text-accent hover:bg-surface-hover">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M9 9h12v12H9zM15 6V3H3v12h3" />
+        </svg>
+      </button>
+    </div>
+    <p role="status" className="text-sm text-muted empty:hidden">{message}</p>
   </div>;
 }

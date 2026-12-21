@@ -21,23 +21,23 @@ export default function ServerStatusCard({ serverId, serverName }: { serverId: s
   else if (status.playersOnline === 0) message = "No players are online right now.";
   else if (names.length === 0) message = "Players are online, but this server isn't sharing their names.";
 
-  return <article className="bg-surface border-4 border-frame shadow-[4px_4px_0_#000]">
+  return <article className="frame">
     <h3>
       <button type="button" aria-expanded={open} aria-controls={panelId}
         aria-label={`${serverName}: ${open ? "hide" : "show"} online players`}
         onClick={toggle}
-        className="w-full p-4 sm:p-5 text-left space-y-4 hover:bg-surface-hover transition-colors">
-        <span className="flex flex-wrap items-center gap-3">
-          <span className="text-lg font-bold uppercase tracking-wide">{serverName}</span>
-          <span className="px-2 py-1 border-2 border-accent-border bg-accent-soft text-accent text-[10px] font-bold uppercase">Modded Java</span>
+        className="w-full p-4 xl:p-5 text-left space-y-3 font-sans hover:bg-surface-hover transition-colors">
+        <span className="flex items-center justify-between gap-2">
+          <span className="font-pixel text-base lg:text-lg font-bold">{serverName}</span>
+          <span className="hidden xl:inline-flex tag">Modded Java</span>
         </span>
-        <span className="flex flex-wrap items-center justify-between gap-3">
+        <span className="flex flex-wrap items-center justify-between gap-2">
           <ServerStatusIndicator status={status} serverName={serverName} />
-          <span className="text-xs font-bold text-accent underline underline-offset-4">{open ? "Hide players" : "View players"} <span aria-hidden="true">{open ? "−" : "+"}</span></span>
+          <span className="text-sm font-semibold text-accent">{open ? "Hide players" : "View players"} <span aria-hidden="true">{open ? "−" : "+"}</span></span>
         </span>
       </button>
     </h3>
-    <div id={panelId} hidden={!open} className="border-t-2 border-line p-4 sm:p-5 space-y-3">
+    <div id={panelId} hidden={!open} className="border-t border-line p-4 sm:p-5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h4 className="text-sm font-bold">Online players</h4>
         <button type="button" onClick={refresh} disabled={!status} aria-label={`Refresh ${serverName} players`}

@@ -16,31 +16,28 @@ type Position = {
 };
 
 export default function CareersPage() {
-    // State layout memory pool tracks which specific rank drawer card box is expanded open
     const [expandedPosition, setExpandedPosition] = useState<string | null>("helper");
 
-    // Curated staff rank requirements definition matrix array module
     const positions: Position[] = [
         {
             id: "helper",
             title: "Helper",
             requirements: [
-                "MINIMUM 15 YEARS OF AGE",
-                "EXCELLENT KNOWLEDGE OF GAME MECHANICS & GAME MODES",
-                "WORKING MICROPHONE & ACTIVE DISCORD ACCOUNT",
-                "NO PRIOR BANS OR INFRACTIONS ON THE SERVER"
+                "Minimum 15 years of age",
+                "Excellent knowledge of game mechanics & game modes",
+                "Working microphone & active Discord account",
+                "No prior bans or infractions on the server"
             ],
-            /* FIX: Points directly to your separate careersFormLink property variable */
             applyLink: storeSettings.careersFormLink || "#"
         },
         {
             id: "moderator",
             title: "Moderator",
             requirements: [
-                "MINIMUM 16 YEARS OF AGE",
-                "PREVIOUS STAFF EXPERIENCE on a Minecraft network preferred",
-                "CAPABLE OF RESOLVING player disputes and chat toxicity firmly",
-                "PROACTIVE IN MONITORING hacks, cheat clients, and exploit points"
+                "Minimum 16 years of age",
+                "Previous staff experience on a Minecraft network preferred",
+                "Capable of resolving player disputes and chat toxicity firmly",
+                "Proactive in monitoring hacks, cheat clients, and exploit points"
             ],
             applyLink: storeSettings.careersFormLink || "#"
         },
@@ -48,10 +45,10 @@ export default function CareersPage() {
             id: "administrator",
             title: "Administrator",
             requirements: [
-                "MINIMUM 18 YEARS OF AGE",
-                "PROVEN TEAM MANAGEMENT or configuration control experience",
-                "ADVANCED LOG ANALYSIS, plugin handling, and event coordination tracking",
-                "HIGH AVAILABILITY and devotion to network infrastructure operations"
+                "Minimum 18 years of age",
+                "Proven team management or configuration control experience",
+                "Advanced log analysis, plugin handling, and event coordination tracking",
+                "High availability and devotion to network infrastructure operations"
             ],
             applyLink: storeSettings.careersFormLink || "#"
         }
@@ -61,93 +58,43 @@ export default function CareersPage() {
         setExpandedPosition(expandedPosition === id ? null : id);
     };
 
-    return (
-        <div className="min-h-screen flex flex-col font-pixel bg-page text-foreground antialiased relative z-10">
-            <Navbar />
-
-            <main id="main-content" className="max-w-4xl mx-auto w-full px-4 py-12 flex-1 space-y-8 pointer-events-auto relative z-20">
-                
-                {/* Careers Branding Splash Banner Header */}
-                <div className="bg-[#1E1B4B] border-4 border-frame text-white p-10 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="relative z-10 space-y-3 max-w-xl text-center md:text-left">
-                        <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-white [text-shadow:3px_3px_0px_#000]">
-                            CAREERS
-                        </h1>
-                        <p className="text-[#22D3EE] text-xs md:text-sm font-bold uppercase tracking-widest leading-relaxed">
-                            JOIN THE {storeSettings.serverName.toUpperCase()} STAFF TEAM
-                        </p>
-                    </div>
-                    
-                    {/* Retro Trophy Skin Graphic Element Vector Box */}
-                    <div className="relative z-10 animate-[bounce_3s_ease-in-out_infinite]">
-                        <Image
-                            src={trophy}
-                            sizes="(max-width: 767px) 128px, 160px"
-                            alt="Staff Recruitment Trophy" 
-                            className="w-32 h-32 md:w-40 md:h-34 object-contain select-none pointer-events-none drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" 
-                        />
-                    </div>
+    return <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main id="main-content" className="max-w-6xl mx-auto w-full px-4 py-8 flex-1 space-y-8">
+            <header className="flex items-center justify-between gap-3">
+                <div className="space-y-3">
+                    <h1 className="page-title">Careers</h1>
+                    <p className="text-muted">Join the {storeSettings.serverName} team as a tester or staff member.</p>
                 </div>
-
-                <TesterRecruitment />
-
-                <div className="space-y-6 pb-8">
-                    {positions.map((pos) => {
-                        const isOpen = expandedPosition === pos.id;
-                        return (
-                            <div 
-                                key={pos.id}
-                                className="border-4 border-frame bg-surface shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200"
-                            >
-                                {/* Interactive Bar Drawer Header Trigger */}
-                                <div className="p-6 flex flex-wrap gap-4 items-center justify-between bg-surface border-b-4 border-frame select-none">
-                                    <h3 className="text-xl font-black uppercase tracking-wide text-foreground">
-                                        {pos.title}
-                                    </h3>
-                                    <button
-                                        onClick={() => togglePosition(pos.id)}
-                                        aria-expanded={isOpen}
-                                        aria-controls={`position-${pos.id}`}
-                                        aria-label={`${isOpen ? "Close" : "Open"} ${pos.title} requirements`}
-                                        className={`border-4 border-frame font-black text-xs uppercase px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:-translate-y-0.5 active:translate-y-0 active:shadow-none ${
-                                            isOpen ? "bg-red-400 text-black" : "bg-[#22D3EE] text-black"
-                                        }`}
-                                    >
-                                        {isOpen ? "CLOSE" : "OPEN"}
-                                    </button>
-                                </div>
-
-                                {/* Slide-out Requirements Data Container */}
-                                <div id={`position-${pos.id}`} hidden={!isOpen}>
-                                    <div className="p-6 bg-surface-muted space-y-6 border-t-0">
-                                        <div className="space-y-3 font-bold text-xs uppercase text-muted">
-                                            {pos.requirements.map((req, i) => (
-                                                <div key={i} className="flex items-start gap-3">
-                                                    <span className="text-[#C084FC] font-black">»</span>
-                                                    <p className="text-muted tracking-wide pt-0.5 leading-relaxed">{req}</p>
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* Apply Now Call-to-Action Link Anchor */}
-                                        <a 
-                                            href={pos.applyLink}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-full border-4 border-frame bg-[#22D3EE] text-black font-black text-sm uppercase py-3 tracking-widest text-center block shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-y-0 active:shadow-none"
-                                        >
-                                            APPLY NOW
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-
-            </main>
-
-            <Footer />
-        </div>
-    );
+                <Image src={trophy} sizes="96px" alt="" className="w-16 sm:w-24 object-contain" />
+            </header>
+            <TesterRecruitment />
+            <section className="space-y-4">
+                <h2 className="section-title">Staff positions</h2>
+                {positions.map(pos => {
+                    const isOpen = expandedPosition === pos.id;
+                    return <div key={pos.id} className="frame">
+                        <h3>
+                            <button type="button" onClick={() => togglePosition(pos.id)}
+                                aria-expanded={isOpen} aria-controls={`position-${pos.id}`}
+                                aria-label={`${isOpen ? "Close" : "Open"} ${pos.title} requirements`}
+                                className="w-full p-4 sm:px-6 sm:py-5 flex items-center justify-between gap-2 text-left font-bold text-lg hover:bg-surface-hover">
+                                {pos.title}
+                                <span aria-hidden="true" className="text-accent">{isOpen ? "−" : "+"}</span>
+                            </button>
+                        </h3>
+                        <div id={`position-${pos.id}`} hidden={!isOpen} className="p-4 sm:p-6 space-y-5 border-t border-line">
+                            <ul className="list-disc marker:text-accent pl-5 text-muted space-y-2">
+                                {pos.requirements.map(req => <li key={req}>{req}</li>)}
+                            </ul>
+                            <a href={pos.applyLink} target="_blank" rel="noopener noreferrer" className="action-button">
+                                Apply for {pos.title} ↗
+                            </a>
+                        </div>
+                    </div>;
+                })}
+            </section>
+        </main>
+        <Footer />
+    </div>;
 }

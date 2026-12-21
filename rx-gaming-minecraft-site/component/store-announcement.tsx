@@ -68,7 +68,7 @@ function CouponAnnouncement() {
 
   if (!code || seconds === 0) return null;
   return <Link href={{ pathname: "/voucher", query: { code } }} className="store-announcement">
-    {christmas && <span className="christmas-sale"><ChristmasGift />Christmas sale</span>}
+    {christmas && <span className="christmas-sale"><ChristmasGift /><span className="sale-label">Christmas sale</span></span>}
     <span className="coupon-offer">
       {percent > 0 && <strong>{percent}% off</strong>}
       <span>{percent > 0 ? "with code" : "Use code"}</span>
@@ -115,8 +115,9 @@ export default function StoreAnnouncement() {
     <div className="announcement-content">
       <CouponAnnouncement />
       {onSale && <Link href="/store/main" className="announcement-extra underline underline-offset-4">View sale items</Link>}
-      {settings.marqueeText && <a className="announcement-extra" href={settings.discordLink} target="_blank" rel="noopener noreferrer">
-        {settings.marqueeText}
+      {settings.marqueeText && <a className="announcement-extra discord-announcement" href={settings.discordLink} target="_blank" rel="noopener noreferrer">
+        <span className="marquee-text">{settings.marqueeText}</span>
+        <span className="discord-short hidden">Join Discord ↗</span>
       </a>}
     </div>
   </aside>;

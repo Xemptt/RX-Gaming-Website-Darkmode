@@ -22,8 +22,8 @@ test("ATM10 previews are separate from published products and follow each Tebex 
       assert.equal(res.status,200);
       return (await res.json()).products;
     };
-    const {atmStoreSections}=loadTs("lib/atm-packages.ts");
-    const sections=async()=>atmStoreSections(await catalog("atm10-tts"));
+    const {storeSections}=loadTs("lib/atm-packages.ts");
+    const sections=async()=>storeSections(await catalog("atm10-tts"), "atm10-tts");
     const initial=await sections();
     assert.deepEqual(initial.packages,[]);
     assert.deepEqual(initial.network.map(p=>p.id),["14"]);
@@ -54,6 +54,19 @@ test("ATM10 previews are separate from published products and follow each Tebex 
   } finally {
     global.fetch=oldFetch;
     if(oldToken===undefined)delete process.env.TEBEX_PUBLIC_TOKEN;else process.env.TEBEX_PUBLIC_TOKEN=oldToken;
+  }
+});
+test("the other stores group network supporters separately without ATM previews", () => {
+  const { storeSections } = loadTs("lib/atm-packages.ts");
+  const supporter = { id: "14", mode: "all" };
+  for (const [realm, mode] of [["rlcraft", "survival"], ["insanecraft", "anarchy"]]) {
+    const rank = { id: "12", mode };
+    assert.deepEqual(storeSections([rank, supporter], realm), {
+      packages: [rank], network: [supporter], previews: [],
+    });
+    assert.deepEqual(storeSections([supporter], realm), {
+      packages: [], network: [supporter], previews: [],
+    });
   }
 });
 test("catalog endpoint provides current full cart catalog and rejects invalid realm filters", async () => {

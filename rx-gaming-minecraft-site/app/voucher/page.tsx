@@ -47,14 +47,17 @@ export default function VoucherPage() {
     }
   }
   return <div className="min-h-screen flex flex-col bg-page text-foreground"><Navbar />
-    <main id="main-content" className="max-w-5xl w-full mx-auto px-4 py-12 flex-1">
-      <section className="panel bg-[#1E1B4B] text-white relative overflow-hidden grid md:grid-cols-2 gap-8 items-center">
-        <div className="space-y-6 relative z-10"><h1 className="text-3xl md:text-5xl font-black uppercase">Vouchers &amp; gift cards</h1>
-          <p className="text-cyan-200 leading-relaxed">Have a Tebex gift card or discount code? Enter it here, then add items to your cart. We’ll apply it to your Tebex basket before secure checkout.</p>
+    <main id="main-content" className="max-w-5xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
+      <header className="space-y-3">
+        <h1 className="page-title">Vouchers &amp; gift cards</h1>
+        <p className="text-muted">Enter a Tebex gift card or discount code to use at checkout.</p>
+      </header>
+      <section className="panel grid md:grid-cols-2 gap-8 items-center">
+        <div className="space-y-5">
           <form onSubmit={continueToCart} className="space-y-3" aria-label="Redeem a Tebex code">
             <Suspense fallback={null}><BannerCoupon onSelect={selectCoupon} /></Suspense>
             <label htmlFor="voucher-type" className="block font-bold">Code type</label>
-            <select id="voucher-type" value={voucherType} onChange={event => setVoucherType(event.target.value as "coupon" | "giftcard")} className="w-full border-4 border-frame p-3 text-foreground">
+            <select id="voucher-type" value={voucherType} onChange={event => setVoucherType(event.target.value as "coupon" | "giftcard")} className="w-full">
               <option value="coupon">Discount code</option>
               <option value="giftcard">Gift card</option>
             </select>
@@ -63,14 +66,14 @@ export default function VoucherPage() {
               if (voucherType === "coupon") setCoupon(event.target.value);
               else setGiftCard(event.target.value);
               setError("");
-            }} maxLength={128} autoComplete="off" spellCheck={false} required className="w-full border-4 border-frame p-3 text-foreground" />
-            {error && <p role="alert" className="font-bold text-red-200">{error}</p>}
-            <button type="submit" className="action-button">Continue to cart →</button>
+            }} maxLength={128} autoComplete="off" spellCheck={false} required className="w-full" />
+            {error && <p role="alert" className="font-bold text-error">{error}</p>}
+            <button type="submit" className="action-button w-full">Continue to cart →</button>
           </form>
-          <p className="text-sm">Tebex checks the code and confirms any balance or discount at checkout. <a href={settings.tebexMainStore} className="underline">Open the official store</a>.</p>
-          <p className="text-sm">For in-game reward vouchers, <a href={settings.discordLink} className="underline">contact our Discord support</a>.</p>
+          <p className="text-sm text-muted">Tebex checks the code and confirms any balance or discount at checkout. <a href={settings.tebexMainStore} className="underline">Open the official store</a>.</p>
+          <p className="text-sm text-muted">For in-game reward vouchers, <a href={settings.discordLink} className="underline">contact our Discord support</a>.</p>
         </div>
-        <Image src={voucher} alt="" sizes="(max-width: 767px) 100vw, 464px" className="w-full h-auto max-h-80 object-contain" />
+        <Image src={voucher} alt="" sizes="(max-width: 767px) 100vw, 464px" className="w-full h-auto max-h-44 md:max-h-80 object-contain" />
       </section>
     </main><Footer /></div>;
 }

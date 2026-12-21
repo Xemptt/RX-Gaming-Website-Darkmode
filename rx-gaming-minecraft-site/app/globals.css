@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @theme inline {
   --font-pixel: var(--font-minecraft), Arial, sans-serif;
-  --font-sans: var(--font-minecraft), Arial, sans-serif;
+  --font-sans: var(--body-font);
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -16,6 +16,7 @@
   --color-error: var(--error);
 }
 :root {
+  --body-font: system-ui, "Segoe UI", sans-serif;
   color-scheme: light;
   --page: #fafafa; --surface: #fff; --surface-muted: #f3f4f6; --surface-hover: #e5e7eb;
   --foreground: #111; --muted: #4b5563; --line: #d1d5db; --frame: #000;
@@ -34,8 +35,8 @@
   --accent: #9e2635; --accent-soft: #fce8e7; --accent-border: #da9a9e;
 }
 :root[data-season="christmas"][data-theme="dark"] {
-  --page: #0c1b17; --surface: #152b23; --surface-muted: #1c372c; --surface-hover: #294738;
-  --foreground: #faf5e6; --muted: #c1d0c3; --line: #3b5748; --frame: #5e7c62;
+  --page: #0b1916; --surface: #132923; --surface-muted: #1b352d; --surface-hover: #214036;
+  --foreground: #faf5e6; --muted: #c1d0c3; --line: #314e43; --frame: #496b5a;
   --accent: #f5d481; --accent-soft: #373220; --accent-border: #9a8450; --error: #ffb1ae;
 }
 .announcement-bar {
@@ -45,8 +46,8 @@
 .announcement-content, .store-announcement, .christmas-sale, .coupon-offer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
 }
-.announcement-content { gap: .25rem 1.5rem; padding: .375rem 1rem; }
-.store-announcement { gap: .25rem 1rem; min-height: 44px; }
+.announcement-content { gap: .25rem 1.5rem; padding: .25rem 1rem; }
+.store-announcement { gap: .3rem 1rem; min-height: 42px; }
 .christmas-sale, .coupon-offer { gap: .5rem; }
 .coupon-offer strong { font-size: 1.15rem; color: #ffe284; }
 .coupon-ticket {
@@ -89,17 +90,26 @@
   .announcement-extra:not(:first-child) { border-left: 2px solid #ffe4a666; padding-left: 1.5rem; }
 }
 @media (max-width: 1279px) {
-  .announcement-content { gap: .375rem 1.25rem; padding: .5rem .75rem; }
-  .store-announcement { flex-basis: 100%; }
+  .announcement-content { gap: .25rem 1rem; padding: .375rem .75rem; }
+  .store-announcement { gap: .35rem .75rem; }
   .announcement-extra { font-size: .7rem; }
 }
-@media (max-width: 520px) {
-  .store-announcement { flex-direction: column; gap: .25rem; }
-  .christmas-sale { font-size: .75rem; }
+@media (max-width: 980px) {
+  .store-announcement ~ .discord-announcement .marquee-text { display: none; }
+  .store-announcement ~ .discord-announcement .discord-short { display: inline; }
+}
+@media (max-width: 780px) {
+  .announcement-content { gap: .375rem .875rem; }
+  .store-announcement { flex-basis: 100%; }
+}
+@media (max-width: 580px) {
+  .store-announcement { max-width: 18rem; gap: .4rem .5rem; }
+  .christmas-sale .sale-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .christmas-sale svg { width: 24px; height: 24px; }
   .coupon-offer { gap: .4rem; font-size: .8rem; }
   .coupon-offer strong { font-size: 1rem; }
-  .announcement-extra { font-size: .65rem; }
+  .announcement-extra { font-size: .7rem; }
+  .store-announcement ~ .discord-announcement { display: none; }
 }
 :root[data-season="christmas"] .action-button { background: #f5cf65; }
 :root[data-season="christmas"] .action-button:hover { background: #ffe6a3; }
@@ -121,7 +131,7 @@
 .christmas-lights span:nth-child(3n + 2) { background: #ffe29a; border-color: #dfb85e; box-shadow: 0 0 12px #ffe29a70; margin-top: 10px; }
 .christmas-lights span:nth-child(3n) { background: #80d5b2; border-color: #4baf88; box-shadow: 0 0 12px #80d5b270; }
 .christmas-effects-toggle {
-  flex-shrink: 0; min-width: 5.5rem; min-height: 44px; padding: .5rem .25rem;
+  flex-shrink: 0; min-width: 5.5rem; min-height: 32px; padding: .25rem;
   color: #fff4d2; font-size: .7rem; font-weight: bold;
   text-decoration: underline; text-underline-offset: 4px;
 }
@@ -150,13 +160,13 @@
 @media (max-width: 767px) {
   .christmas-snowflake:nth-child(n + 25) { display: none; }
 }
-:root[data-season="christmas"] .home-hero { border-color: #81966d; }
+:root[data-season="christmas"] .home-hero { border-color: #587963; }
 :root[data-season="christmas"] .home-hero::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 7px; z-index: 20; pointer-events: none;
+  content: ""; position: absolute; inset: auto 0 0; height: 4px; z-index: 20; pointer-events: none;
   background: repeating-linear-gradient(135deg, #fff4dd 0 16px, #a02e3d 16px 32px);
 }
-.christmas-greeting { color: #ffe5a0; border: 2px solid #b89a51; background: #173b2dcc; }
-.christmas-tree { width: 110px; height: 150px; position: absolute; bottom: 18px; right: 12px; filter: drop-shadow(5px 5px 0 #0007); }
+.christmas-greeting { color: #ffe5a0; background: #13382beb; border: 1px solid #b89a51; }
+.christmas-tree { width: clamp(4rem, 7vw, 6.5rem); position: absolute; bottom: 1rem; right: 3%; filter: drop-shadow(5px 5px 0 #0007); }
 .christmas-tree svg { width: 100%; height: 100%; }
 body { margin: 0; background: var(--page); color: var(--foreground); }
 input, textarea, select { background: var(--surface); color: var(--foreground); }
@@ -166,28 +176,49 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 4px; }
 h1, h2, h3, p { overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
-.panel { border: 4px solid var(--frame); background: var(--surface); padding: 1.5rem; box-shadow: 6px 6px 0 #000; }
-.panel.bg-\[\#ffcc00\] { background: #ffcc00; color: #111; }
-.panel.bg-\[\#1E1B4B\] { background: #1e1b4b; }
-.action-button { display: inline-block; border: 4px solid #000; padding: .8rem 1.2rem; background: #ffcc00; color: #000; font-weight: bold; text-align: center; box-shadow: 4px 4px 0 #000; }
+/* Keep headings and controls in the Minecraft font. */
+main { font-family: var(--body-font); }
+h1, h2, h3, h4, .action-button, .secondary-button, .quantity-button { font-family: var(--font-minecraft), sans-serif; }
+main :is(h1, h2, h3) { line-height: 1.25; text-wrap: balance; }
+.page-title { font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 700; text-transform: uppercase; }
+.section-title, .page-title { border-left: 6px solid var(--accent); padding-left: .875rem; }
+.section-title { font-size: clamp(1.25rem, 2.4vw, 1.625rem); text-transform: uppercase; font-weight: 700; }
+.frame, .panel {
+  border: 2px solid var(--frame); background-color: var(--surface);
+  box-shadow: 0 4px 0 #0005, inset 0 1px #ffffff0d;
+}
+.panel { padding: clamp(1rem, 2vw, 1.5rem); }
+.home-hero :focus-visible { outline-color: white !important; }
+.card-link { transition: border-color .18s, transform .18s, box-shadow .18s; }
+.card-link:is(:hover,:focus-visible) { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 6px 0 #0005; }
+.tag {
+  align-items: center; padding: .25rem .5rem; white-space: nowrap;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+  font-size: .6875rem; font-weight: 700; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase;
+}
+.action-button, .secondary-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 48px; padding: .65rem 1rem; border: 2px solid #17130c;
+  background: #ffcc00; color: #16120b; font-size: .9375rem; line-height: 1.4; font-weight: bold; text-align: center;
+  box-shadow: inset 0 3px #ffffff50, inset 0 -3px #0002, 0 3px #0009;
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
 .action-button:hover { background: #22d3ee; }
-.action-button:active { box-shadow: none; transform: translate(2px,2px); }
-.quantity-button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--frame); font-weight: bold; }
-.nav-link { padding: .6rem .6rem; font-size: .75rem; font-weight: bold; text-transform: uppercase; }
-.nav-link:hover, [aria-current="page"], [aria-current="location"] { color: var(--accent); background: var(--accent-soft); }
+.secondary-button { background: var(--surface-muted); color: var(--foreground); border-color: var(--frame); box-shadow: 0 3px #0004; }
+.secondary-button:hover, .quantity-button:enabled:hover { background: var(--surface-hover); border-color: var(--accent); }
+.action-button:active, .secondary-button:active { box-shadow: none; transform: translateY(2px); }
+.quantity-button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--frame); background: var(--surface-muted); font-weight: bold; }
+main :is(input,select,textarea) { border: 2px solid var(--frame); background-color: var(--page); padding: .625rem .75rem; min-height: 46px; }
+.nav-link { padding: .75rem .6rem; font-size: .8125rem; font-weight: bold; text-transform: uppercase; }
+.nav-link:hover, nav [aria-current="page"], nav [aria-current="location"] { color: var(--accent); background: var(--accent-soft); }
 .skip-link { position: fixed; top: .5rem; left: 1rem; z-index: 10000; padding: 1rem; background: var(--surface); border: 3px solid var(--frame); transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.animate-spin-slow { animation: spin 120s linear infinite; }
-@keyframes announcement { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(-25%); } }
-.announcement { width: max-content; animation: announcement 25s linear infinite alternate; }
-.announcement.paused, .announcement:hover { animation-play-state: paused; }
 @keyframes store-announcement-pulse {
-  0%, 100% { opacity: 1; text-shadow: 0 0 8px #ff3333, 0 0 18px #ff333380; }
-  50% { opacity: .75; text-shadow: none; }
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px #ffdc70aa; }
+  50% { opacity: .9; }
 }
-.store-announcement { animation: store-announcement-pulse 2s ease-in-out infinite; }
-.store-announcement:hover, .store-announcement:focus-within { animation-play-state: paused; }
+.coupon-ticket { animation: store-announcement-pulse 2s ease-in-out infinite; }
+.store-announcement:is(:hover, :focus-within) .coupon-ticket { animation-play-state: paused; }
 /* Small PNGs work across browser/OS cursor decoders; touch input ignores cursor. */
 .minecraft-cursor, .minecraft-cursor * { cursor: url("/pickaxe.png") 12 8, auto; }
 .minecraft-cursor :is(a, button, summary, [role="button"], label[for]),
@@ -201,7 +232,4 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 @media print {
   .christmas-snowfall, .christmas-decoration-bar { display: none; }
-}
-@media (max-width: 420px) {
-  .panel { padding: 1rem; }
 }

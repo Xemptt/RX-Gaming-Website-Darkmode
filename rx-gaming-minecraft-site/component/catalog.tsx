@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/lib/products";
-import { atmPackages, atmStoreSections } from "@/lib/atm-packages";
+import { atmPackages, storeSections } from "@/lib/atm-packages";
 import { atm10Tts } from "@/lib/servers";
+import { getRealm } from "@/lib/realms";
 import { useCartStore } from "@/store/cart";
 import { MAX_QUANTITY } from "@/lib/validation";
 import settings from "@/store-settings.json";
@@ -24,13 +25,8 @@ function formatPackageDescription(description: string) {
     })
     .replace(/[ \t]+/g, " ")
     .replace(/ *\n */g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\n{2,}/g, "\n")
     .trim();
-}
-
-function isRankProduct(product: Product) {
-  const title = product.name.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  return product.category === "ranks" || /^(?:(?:insanecraft|rlcraft|rank|vip)\s+)?(?:extreme|mental|loony|nutty|crazy|insane|adventurer|champion|warlord|dragonborn)(?:\s+(?:rank|vip|package|pack|upgrade)){0,2}$/i.test(title);
 }
 
 function PackageCartControls({ product, onFeedback }: { product: Product; onFeedback: (message: string) => void }) {
@@ -82,30 +78,31 @@ function PackageCartControls({ product, onFeedback }: { product: Product; onFeed
 function AtmRankArt({ src }: { src: string }) {
   return <Image src={src} alt="" width={768} height={768}
     sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 286px"
-    className="aspect-square w-full border-b-4 border-frame" />;
+    className="aspect-square w-full" />;
 }
 
-function ProductCard({ product, onFeedback, grouped }: {
-  product: Product; onFeedback: (message: string) => void; grouped: boolean;
+function ProductCard({ product, onFeedback }: {
+  product: Product; onFeedback: (message: string) => void;
 }) {
   const rank = atmPackages.find(item => item.id === product.id);
-  const Heading = grouped ? "h3" : "h2";
-  return <article className="panel flex flex-col gap-4">
-    {rank ? <AtmRankArt src={rank.img} /> : <div className="relative h-40 overflow-hidden bg-black/20">
+  const description = formatPackageDescription(product.description || "");
+  return <article className="panel flex flex-col gap-4 min-w-0">
+    {rank ? <AtmRankArt src={rank.img} /> : <div className="h-44 overflow-hidden bg-surface-muted">
       <img src={product.img} alt="" className="w-full h-full object-contain" loading="lazy" onError={event => { if (!event.currentTarget.src.endsWith("/1.png")) event.currentTarget.src = "/1.png"; }} />
-      {isRankProduct(product) && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-2 pb-2 pt-8 text-center text-sm sm:text-base uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000]">
-        {product.name}
-      </span>}
     </div>}
-    <Heading className="text-xl font-bold break-words">{product.name}</Heading>
-    {product.isPromo && <span className="self-start bg-[#ffcc00] text-black px-2 py-1 text-sm font-bold">On sale</span>}
-    <p className="text-2xl text-accent font-bold">{product.price.toFixed(2)} {product.currency}</p>
-    <p className="text-xs leading-relaxed text-muted">Taxes may vary by location. Final total confirmed at Tebex checkout.</p>
-    {product.description && formatPackageDescription(product.description) && <div className="border-t border-frame/60 pt-3">
-      <p className="text-sm font-bold mb-1">What’s included</p>
-      <p className="text-sm text-muted whitespace-pre-line">{formatPackageDescription(product.description)}</p>
-    </div>}
-    {product.recurring && <p className="text-sm font-bold">Subscription — billing period and renewal terms are shown at checkout.</p>}
+    <div className="space-y-2">
+      <h3 className="text-xl font-bold break-words">{product.name}</h3>
+      <div className="flex flex-wrap gap-2 items-center">
+        <p className="text-xl font-bold text-accent">{product.price.toFixed(2)} {product.currency}</p>
+        {product.isPromo && <span className="tag">On sale</span>}
+      </div>
+      <p className="text-xs text-muted">Taxes vary by location. Tebex confirms the final total at checkout.</p>
+    </div>
+    {product.recurring && <p className="text-sm font-semibold">Subscription — billing period and renewal terms are shown at checkout.</p>}
+    {description && <details className="border-t border-line">
+      <summary className="cursor-pointer py-3 text-sm font-bold hover:text-accent">What’s included</summary>
+      <p className="text-sm leading-6 text-muted whitespace-pre-line [overflow-wrap:anywhere]">{description}</p>
+    </details>}
     <PackageCartControls product={product} onFeedback={onFeedback} />
   </article>;
 }
@@ -113,29 +110,29 @@ function ProductCard({ product, onFeedback, grouped }: {
 function StoreProducts({ realm, products, onFeedback }: {
   realm: string; products: Product[]; onFeedback: (message: string) => void;
 }) {
-  const renderProduct = (product: Product) => <ProductCard key={product.id} product={product} grouped={realm === atm10Tts.id} onFeedback={onFeedback} />;
-  if (realm !== atm10Tts.id) {
-    return products.length === 0 ? <div className="panel space-y-4"><h2 className="text-xl font-bold">No packages available yet</h2><p>Check the official store or come back soon.</p><a href={settings.tebexMainStore} className="action-button">Open official store</a></div> :
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">{products.map(renderProduct)}</div>;
+  const isAtm = realm === atm10Tts.id;
+  if (!isAtm && products.length === 0) {
+    return <div className="panel space-y-4"><h2 className="text-xl font-bold">No packages available yet</h2><p>Check the official store or come back soon.</p><a href={settings.tebexMainStore} className="action-button">Open official store</a></div>;
   }
-
-  const { packages, previews, network } = atmStoreSections(products);
+  const { packages, previews, network } = storeSections(products, realm);
+  const packagesId = isAtm ? "atm-packages" : "realm-packages";
+  const renderProduct = (product: Product) => <ProductCard key={product.id} product={product} onFeedback={onFeedback} />;
   return <>
-    <section aria-labelledby="atm-packages" className="space-y-4">
-      <h2 id="atm-packages" className="border-l-8 border-accent pl-4 text-2xl font-bold uppercase">ATM10 TTS packages</h2>
+    {(packages.length > 0 || previews.length > 0) && <section aria-labelledby={packagesId} className="space-y-4">
+      <h2 id={packagesId} className="section-title">{isAtm ? "ATM10 TTS" : getRealm(realm)?.name} packages</h2>
       {previews.length > 0 && <p className="text-sm text-muted">Prices for upcoming ranks may change before launch.</p>}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${isAtm || packages.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
         {packages.map(renderProduct)}
         {previews.map(rank => <article key={rank.id} className="panel flex flex-col gap-4">
           <AtmRankArt src={rank.img} />
           <h3 className="text-xl font-bold">{rank.name}</h3>
-          <p className="text-2xl text-accent font-bold">{rank.price.toFixed(2)} GBP</p>
-          <span className="mt-auto self-start border-2 border-accent-border bg-accent-soft text-accent px-3 py-1 text-xs font-bold uppercase tracking-wide">Coming soon</span>
+          <p className="text-xl text-accent font-bold">{rank.price.toFixed(2)} GBP</p>
+          <span className="tag mt-auto self-start">Coming soon</span>
         </article>)}
       </div>
-    </section>
+    </section>}
     {network.length > 0 && <section aria-labelledby="network-packages" className="space-y-4 pt-5">
-      <h2 id="network-packages" className="border-l-8 border-accent pl-4 text-2xl font-bold uppercase">Network-wide packages</h2>
+      <h2 id="network-packages" className="section-title">Network-wide packages</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">{network.map(renderProduct)}</div>
     </section>}
   </>;
@@ -178,12 +175,12 @@ export default function Catalog({ realm }: { realm: string }) {
     };
   }, [realm, attempt]);
   return <section aria-label="Store products" className="space-y-6">
-    <p className="text-sm text-muted">Tebex updates prices for available packages and confirms taxes, discounts and the final total before you pay.</p>
-    <p role="status" className="font-bold text-accent empty:sr-only">{feedback}</p>
+    <p className="text-muted">Tebex confirms prices, taxes, discounts and the final total before you pay.</p>
+    <p role="status" className="text-sm font-semibold text-accent empty:sr-only">{feedback}</p>
     {error && <div role="alert" className="panel space-y-4"><h2 className="text-xl font-bold">{products === null ? "Store temporarily unavailable" : "Prices could not be refreshed"}</h2><p>{error}</p>{products !== null && <p>The last available products are shown below. Tebex will confirm current prices and availability at checkout.</p>}<button className="action-button" onClick={() => setAttempt(attempt + 1)}>Try again</button> <a className="underline font-bold" href={settings.tebexMainStore}>Visit the official Tebex store</a></div>}
     {products === null ? (!error && <p role="status" className="panel">Loading available products…</p>) :
       <StoreProducts realm={realm} products={products} onFeedback={setFeedback} />}
-    <Link href="/cart" className="inline-block underline font-bold">View cart →</Link>
+    <Link href="/cart" className="secondary-button">View cart →</Link>
   </section>;
 }
 

@@ -70,13 +70,13 @@ export default function DiscordConnect({ disabled, saveDraft, onBusyChange }: { 
     finally { setBusy(false); onBusyChange(false); }
   };
 
-  return <section aria-labelledby="discord-heading" className="border-y-2 border-line py-4 space-y-3">
+  return <section aria-labelledby="discord-heading" className="border-y border-line py-4 space-y-3">
     <h3 id="discord-heading" className="font-bold">Discord rank</h3>
-    <p className="text-xs">Connect the Discord account that should receive your role after a successful purchase. <a href={settings.discordLink} target="_blank" rel="noopener noreferrer" className="underline">Join our Discord server</a> first.</p>
+    <p className="text-sm text-muted">Connect the Discord account that should receive your role after a successful purchase. <a href={settings.discordLink} target="_blank" rel="noopener noreferrer" className="underline">Join our Discord server</a> first.</p>
     {loading ? <p role="status" className="text-sm">Checking Discord connection…</p> : account ? <>
       <p role="status" className="text-sm break-words">Connected as <strong>@{account.username}</strong></p>
       <button type="button" disabled={disabled || busy} onClick={() => void disconnect()} className="underline text-sm py-2">{busy ? "Disconnecting…" : "Disconnect Discord"}</button>
-    </> : configured ? <button type="button" disabled={disabled || busy} onClick={() => void connect()} className="action-button w-full">{busy ? "Opening Discord…" : "Connect Discord"}</button> :
+    </> : configured ? <button type="button" disabled={disabled || busy} onClick={() => void connect()} className="secondary-button w-full">{busy ? "Opening Discord…" : "Connect Discord"}</button> :
       <p className="text-sm">Discord login is currently unavailable. <a href={settings.tebexMainStore} className="underline">Use the official store</a> to purchase a Discord rank.</p>}
     {error && <div role="alert" className="text-sm text-error space-y-2"><p>{error}</p><button type="button" disabled={disabled || busy} onClick={() => { setError(""); setLoading(true); setAttempt(value => value + 1); }} className="underline py-2">Check connection again</button></div>}
   </section>;
