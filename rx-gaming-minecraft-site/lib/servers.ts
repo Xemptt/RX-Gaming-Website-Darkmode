@@ -1,4 +1,4 @@
-export const insanecraft = { id: "insanecraft", name: "Insanecraft", host: "mc.biccys.uk", port: 25567, version: "1.12.2" } as const;
+export const insanecraft = { id: "insanecraft", name: "Insanecraft", host: "play.rx-gaming.online", port: 25568, version: "1.12.2" } as const;
 export const rlcraft = { id: "rlcraft", name: "RLCraft", host: "play.rx-gaming.online", port: 25565, version: "1.12.2" } as const;
 export const atm10Tts = {
   id: "atm10-tts",

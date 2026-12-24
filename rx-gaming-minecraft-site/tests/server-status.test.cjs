@@ -19,7 +19,7 @@ test("ATM10 TTS has a single server listing and uses its configured port",async(
 test("status only queries configured addresses, preserves ports and caches simultaneous requests",async()=>{
   const oldFetch=global.fetch;let calls=0;
   try{
-    global.fetch=async url=>{calls++;assert.equal(url,"https://api.mcsrvstat.us/3/mc.biccys.uk%3A25567");return Response.json({online:true,players:{online:2,max:20}});};
+    global.fetch=async url=>{calls++;assert.equal(url,"https://api.mcsrvstat.us/3/play.rx-gaming.online%3A25568");return Response.json({online:true,players:{online:2,max:20}});};
     const {GET}=loadTs("app/api/server-status/route.ts");
     assert.equal((await GET(new Request("http://localhost/api/server-status?server=evil.test"))).status,400);assert.equal(calls,0);
     const responses=await Promise.all([1,2].map(()=>GET(new Request("http://localhost/api/server-status?server=insanecraft"))));

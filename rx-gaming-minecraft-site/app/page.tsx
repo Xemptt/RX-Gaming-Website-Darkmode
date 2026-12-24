@@ -66,15 +66,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="network-status-heading" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="network-status-heading" className="section-title">Network status</h2>
-          <p className="text-sm text-muted">Status may be up to five minutes old.</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-          {realms.map(server => <ServerStatusCard key={server.id} serverId={server.id} serverName={server.name} />)}
-        </div>
-      </section>
+      <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_354px] md:gap-6 lg:gap-8 items-start">
+        <section aria-labelledby="network-status-heading" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 md:min-h-10">
+            <h2 id="network-status-heading" className="section-title">Network status</h2>
+            <p className="text-sm text-muted md:max-lg:max-w-36 md:max-lg:text-right md:max-lg:text-xs">Status may be up to five minutes old.</p>
+          </div>
+          <div className="grid gap-4">
+            {realms.map(server => <ServerStatusCard key={server.id} server={server} />)}
+          </div>
+        </section>
+
+        <section id="discord" aria-labelledby="discord-heading" className="w-full max-w-[354px] mx-auto space-y-4">
+          <div className="flex items-center justify-between gap-2 md:min-h-10">
+            <h2 id="discord-heading" className="section-title">Discord</h2>
+            <a href={storeSettings.discordLink} target="_blank" rel="noopener noreferrer"
+              className="font-semibold text-sm text-accent hover:underline underline-offset-4">
+              Join Discord <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="frame">
+            <iframe
+              title={`${storeSettings.serverName} Discord community`}
+              src={`https://discord.com/widget?id=${storeSettings.discordServerId}&theme=dark`}
+              width="350"
+              height="500"
+              className="block w-full border-0"
+              loading="lazy"
+              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+            />
+          </div>
+        </section>
+      </div>
 
       <section id="select-server" aria-labelledby="game-modes-heading" className="space-y-5 scroll-mt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

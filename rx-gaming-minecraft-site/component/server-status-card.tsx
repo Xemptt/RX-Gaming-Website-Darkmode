@@ -1,10 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
+import Image from "next/image";
+import type { realms } from "@/lib/realms";
 import { useServerStatus } from "@/lib/use-server-status";
 import { ServerStatusIndicator } from "@/component/servercounter";
 
-export default function ServerStatusCard({ serverId, serverName }: { serverId: string; serverName: string }) {
+export default function ServerStatusCard({ server }: { server: (typeof realms)[number] }) {
+  const { id: serverId, name: serverName } = server;
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const { status, refresh } = useServerStatus(serverId);
@@ -26,14 +29,19 @@ export default function ServerStatusCard({ serverId, serverName }: { serverId: s
       <button type="button" aria-expanded={open} aria-controls={panelId}
         aria-label={`${serverName}: ${open ? "hide" : "show"} online players`}
         onClick={toggle}
-        className="w-full p-4 xl:p-5 text-left space-y-3 font-sans hover:bg-surface-hover transition-colors">
-        <span className="flex items-center justify-between gap-2">
-          <span className="font-pixel text-base lg:text-lg font-bold">{serverName}</span>
-          <span className="hidden xl:inline-flex tag">Modded Java</span>
+        className="flex w-full md:min-h-[153px] items-center text-left font-sans hover:bg-surface-hover transition-colors">
+        <span className="hidden lg:block relative w-[38%] xl:w-1/3 self-stretch overflow-hidden">
+          <Image src={server.banner} alt="" fill sizes="(min-width: 1024px) 280px, 1px" className="object-cover" />
         </span>
-        <span className="flex flex-wrap items-center justify-between gap-2">
-          <ServerStatusIndicator status={status} serverName={serverName} />
-          <span className="text-sm font-semibold text-accent">{open ? "Hide players" : "View players"} <span aria-hidden="true">{open ? "−" : "+"}</span></span>
+        <span className="flex-1 p-4 xl:p-6 space-y-3 md:space-y-5">
+          <span className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-base lg:text-xl font-bold">{serverName}</span>
+            <span className="tag">Java {server.version}</span>
+          </span>
+          <span className="flex flex-wrap items-center justify-between gap-2">
+            <ServerStatusIndicator status={status} serverName={serverName} />
+            <span className="text-sm font-semibold text-accent">{open ? "Hide players" : "View players"} <span aria-hidden="true">{open ? "−" : "+"}</span></span>
+          </span>
         </span>
       </button>
     </h3>
